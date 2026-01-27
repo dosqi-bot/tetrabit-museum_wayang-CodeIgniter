@@ -1,0 +1,224 @@
+openapi: 3.0.3
+info:
+  title: Museum Wayang API
+  version: 1.0.0
+  description: Backend API Museum Wayang (CI4)
+
+servers:
+  - url: http://localhost/museum-wayang-ci4/public
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+security:
+  - bearerAuth: []
+
+paths:
+  /api/login:
+    post:
+      tags:
+        - Auth
+      summary: Admin login
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - username
+                - password
+              properties:
+                username:
+                  type: string
+                password:
+                  type: string
+      responses:
+        200:
+          description: Login success
+        401:
+          description: Invalid credentials
+
+  /api/categories:
+    get:
+      tags:
+        - Category
+      summary: Get all categories
+      responses:
+        200:
+          description: Success
+    post:
+      tags:
+        - Category
+      summary: Create category
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - name
+              properties:
+                name:
+                  type: string
+      responses:
+        201:
+          description: Created
+
+  /api/categories/{id}:
+    get:
+      tags:
+        - Category
+      summary: Get category by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        200:
+          description: Success
+        404:
+          description: Not found
+    put:
+      tags:
+        - Category
+      summary: Update category
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+      responses:
+        200:
+          description: Updated
+    delete:
+      tags:
+        - Category
+      summary: Delete category
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        200:
+          description: Deleted
+
+  /api/collections:
+    get:
+      tags:
+        - Collection
+      summary: Get all collections
+      responses:
+        200:
+          description: Success
+    post:
+      tags:
+        - Collection
+      summary: Create collection
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required:
+                - category_id
+                - name
+                - desc
+                - image
+              properties:
+                category_id:
+                  type: integer
+                name:
+                  type: string
+                desc:
+                  type: string
+                image:
+                  type: string
+                  format: binary
+                video_url:
+                  type: string
+      responses:
+        201:
+          description: Created
+
+  /api/collections/{id}:
+    get:
+      tags:
+        - Collection
+      summary: Get collection by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        200:
+          description: Success
+        404:
+          description: Not found
+    put:
+      tags:
+        - Collection
+      summary: Update collection
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                category_id:
+                  type: integer
+                name:
+                  type: string
+                desc:
+                  type: string
+                image:
+                  type: string
+                  format: binary
+                video_url:
+                  type: string
+      responses:
+        200:
+          description: Updated
+    delete:
+      tags:
+        - Collection
+      summary: Delete collection
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        200:
+          description: Deleted
