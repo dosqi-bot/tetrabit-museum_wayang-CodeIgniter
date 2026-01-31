@@ -20,58 +20,58 @@ class AuthController extends BaseController
     {
         $data = $this->request->getJSON(true);
 
-    $username = $data['username'] ?? null;
-    $password = $data['password'] ?? null;
+        $username = $data['username'] ?? null;
+        $password = $data['password'] ?? null;
 
-    if (!$username || !$password) {
-        return $this->response->setStatusCode(400)->setJSON([
-            'status' => false,
-            'message' => 'Username and password required',
-            'data' => null
-        ]);
-    }
+        if (!$username || !$password) {
+            return $this->response->setStatusCode(400)->setJSON([
+                'status' => false,
+                'message' => 'Username and password required',
+                'data' => null
+            ]);
+        }
 
-    $admin = $this->adminModel
-        ->where('username', $username)
-        ->first();
+        $admin = $this->adminModel
+            ->where('username', $username)
+            ->first();
 
-    if (!$admin || !password_verify($password, $admin['password'])) {
-        return $this->response->setStatusCode(401)->setJSON([
-            'status' => false,
-            'message' => 'Invalid credentials',
-            'data' => null
-        ]);
-    }
+        if (!$admin || !password_verify($password, $admin['password'])) {
+            return $this->response->setStatusCode(401)->setJSON([
+                'status' => false,
+                'message' => 'Invalid credentials',
+                'data' => null
+            ]);
+        }
 
-    $issuedAt = time();
-    $expire = $issuedAt + 60 * 60;
+        $issuedAt = time();
+        $expire = $issuedAt + 60 * 60;
 
-    $payload = [
-        'iss' => 'museum-wayang-api',
-        'sub' => $admin['id'],
-        'username' => $admin['username'],
-        'iat' => $issuedAt,
-        'exp' => $expire
-    ];
+        $payload = [
+            'iss' => 'museum-wayang-api',
+            'sub' => $admin['id'],
+            'username' => $admin['username'],
+            'iat' => $issuedAt,
+            'exp' => $expire
+        ];
 
-    $token = JWT::encode(
-        $payload,
-        env('JWT_SECRET'),
-        'HS256'
-    );
+        $token = JWT::encode(
+            $payload,
+            env('JWT_SECRET'),
+            'HS256'
+        );
 
-    return $this->response->setJSON([
-        'status' => true,
-        'message' => 'Login success',
-        'data' => [
-            'token' => $token,
-            'token_type' => 'Bearer',
-            'expires_in' => env('JWT_EXPIRE'),
-            'admin' => [
-                'id' => $admin['id'],
-                'username' => $admin['username']
+        return $this->response->setJSON([
+            'status' => true,
+            'message' => 'Login success',
+            'data' => [
+                'token' => $token,
+                'token_type' => 'Bearer',
+                'expires_in' => env('JWT_EXPIRE'),
+                'admin' => [
+                    'id' => $admin['id'],
+                    'username' => $admin['username']
+                ]
             ]
-        ]
-    ]);
-}
+        ]);
+    }
 }

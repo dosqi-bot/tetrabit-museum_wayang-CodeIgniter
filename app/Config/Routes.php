@@ -28,4 +28,9 @@ $routes->group('api', ['filter' => 'jwt'], function ($routes) {
     $routes->delete('collections/(:num)', 'Api\CollectionController::delete/$1');
 });
 
-
+// Menampilkan Halaman Login (Tampilan)
+$routes->get('login', 'Home::login');
+$routes->get('admin', 'Home::admin');
+$routes->get('profile', 'Home::profile');
+$routes->get('koleksi', 'Home::koleksi');
+$routes->get('kunjungan', 'Home::kunjungan');
