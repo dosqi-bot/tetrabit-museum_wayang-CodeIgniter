@@ -222,3 +222,178 @@ paths:
       responses:
         200:
           description: Deleted
+
+  /api/visitor-categories:
+    get:
+      tags:
+        - Visitor Category
+      summary: Get all visitor categories
+      responses:
+        200:
+          description: Success
+    post:
+      tags:
+        - Visitor Category
+      summary: Create visitor category
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - name
+              properties:
+                name:
+                  type: string
+      responses:
+        201:
+          description: Created
+
+  /api/visitor-categories/{id}:
+    get:
+      tags:
+        - Visitor Category
+      summary: Get visitor category by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        200:
+          description: Success
+        404:
+          description: Not found
+    put:
+      tags:
+        - Visitor Category
+      summary: Update visitor category
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+      responses:
+        200:
+          description: Updated
+    delete:
+      tags:
+        - Visitor Category
+      summary: Delete visitor category
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        200:
+          description: Deleted
+
+  /api/ticket-prices:
+    get:
+      tags:
+        - Ticket Price
+      summary: Get all ticket prices
+      responses:
+        200:
+          description: Success
+    post:
+      tags:
+        - Ticket Price
+      summary: Create ticket price
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - visitor_category_id
+                - start_day
+                - end_day
+                - price
+              properties:
+                visitor_category_id:
+                  type: integer
+                start_day:
+                  type: string
+                end_day:
+                  type: string
+                price:
+                  type: number
+                  format: float
+      responses:
+        201:
+          description: Created
+
+  /api/ticket-prices/{id}:
+    get:
+      tags:
+        - Ticket Price
+      summary: Get ticket price by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        200:
+          description: Success
+        404:
+          description: Not found
+    put:
+      tags:
+        - Ticket Price
+      summary: Update ticket price
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                visitor_category_id:
+                  type: integer
+                start_day:
+                  type: string
+                end_day:
+                  type: string
+                price:
+                  type: number
+                  format: float
+      responses:
+        200:
+          description: Updated
+    delete:
+      tags:
+        - Ticket Price
+      summary: Delete ticket price
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        200:
+          description: Deleted

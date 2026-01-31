@@ -28,4 +28,22 @@ $routes->group('api', ['filter' => 'jwt'], function ($routes) {
     $routes->delete('collections/(:num)', 'Api\CollectionController::delete/$1');
 });
 
+// API Routes for Visitor Category
+$routes->group('api', ['filter' => 'jwt'], function ($routes) {
+    $routes->get('visitor-categories', 'Api\VisitorCategoryController::index');
+    $routes->get('visitor-categories/(:num)', 'Api\VisitorCategoryController::show/$1');
+    $routes->post('visitor-categories', 'Api\VisitorCategoryController::create');
+    $routes->put('visitor-categories/(:num)', 'Api\VisitorCategoryController::update/$1');
+    $routes->delete('visitor-categories/(:num)', 'Api\VisitorCategoryController::delete/$1');
+});
+
+// API Routes for Ticket Price
+$routes->group('api', ['filter' => 'jwt'], function ($routes) {
+    $routes->get('ticket-prices', 'Api\TicketPriceController::index');
+    $routes->get('ticket-prices/(:num)', 'Api\TicketPriceController::show/$1');
+    $routes->post('ticket-prices', 'Api\TicketPriceController::create');
+    $routes->put('ticket-prices/(:num)', 'Api\TicketPriceController::update/$1');
+    $routes->delete('ticket-prices/(:num)', 'Api\TicketPriceController::delete/$1');
+});
+
 
