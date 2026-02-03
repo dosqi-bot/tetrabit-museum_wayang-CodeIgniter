@@ -5,52 +5,56 @@ use CodeIgniter\Router\RouteCollection;
 /**
  * @var RouteCollection $routes
  */
-$routes->get('/', 'Home::index');
 
-// API Route for Login
-$routes->post('api/login', 'Api\AuthController::login');
-
+// --- 1. PUBLIC VIEWS (Halaman Pengunjung) ---
 $routes->get('/', 'Home::index');
 $routes->get('login', 'Home::login');
-$routes->get('admin', 'Home::admin');
-$routes->get('profile', 'Home::profile');
 $routes->get('koleksi', 'Home::koleksi');
 $routes->get('kunjungan', 'Home::kunjungan');
+$routes->get('profile', 'Home::profile');
 
-// API Routes for Category
+// --- 2. ADMIN VIEWS (Halaman Manajemen Dashboard) ---
+$routes->group('admin', function ($routes) {
+    $routes->get('/', 'Home::admin'); // Dashboard utama
+
+    // Manajemen Kategori
+    $routes->get('categories', 'Home::admin_categories');
+    $routes->get('categories/create', 'Home::admin_categories_create');
+    $routes->get('categories/edit/(:num)', 'Home::admin_categories_edit/$1');
+
+    // Manajemen Koleksi
+    $routes->get('collections', 'Home::admin_collections');
+    $routes->get('collections/create', 'Home::admin_collections_create');
+    $routes->get('collections/edit/(:num)', 'Home::admin_collections_edit/$1');
+
+    // Manajemen Harga Tiket
+    $routes->get('ticket-prices', 'Home::admin_ticket_prices');
+    $routes->get('ticket-prices/create', 'Home::admin_ticket_prices_create');
+    $routes->get('ticket-prices/edit/(:num)', 'Home::admin_ticket_prices_edit/$1');
+
+    // Manajemen Kategori Pengunjung
+    $routes->get('visitor-categories', 'Home::admin_visitor_categories');
+    $routes->get('visitor-categories/create', 'Home::admin_visitor_categories_create');
+    $routes->get('visitor-categories/edit/(:num)', 'Home::admin_visitor_categories_edit/$1');
+});
+
+// --- 3. API ENDPOINTS (Logic Backend dengan JWT) ---
+$routes->post('api/login', 'Api\AuthController::login');
+
 $routes->group('api', ['filter' => 'jwt'], function ($routes) {
+    // API Kategori
     $routes->get('categories', 'Api\CategoryController::index');
     $routes->get('categories/(:num)', 'Api\CategoryController::show/$1');
     $routes->post('categories', 'Api\CategoryController::create');
     $routes->put('categories/(:num)', 'Api\CategoryController::update/$1');
     $routes->delete('categories/(:num)', 'Api\CategoryController::delete/$1');
-});
 
-// API Routes for Collection
-$routes->group('api', ['filter' => 'jwt'], function ($routes) {
-    $routes->get('collections', 'Api\CollectionController::index');
-    $routes->get('collections/(:num)', 'Api\CollectionController::show/$1');
-    $routes->post('collections', 'Api\CollectionController::create');
-    $routes->put('collections/(:num)', 'Api\CollectionController::update/$1');
-    $routes->delete('collections/(:num)', 'Api\CollectionController::delete/$1');
-});
+    // API Koleksi
+    $routes->resource('collections', ['controller' => 'Api\CollectionController']);
 
+    // API Kategori Pengunjung
+    $routes->resource('visitor-categories', ['controller' => 'Api\VisitorCategoryController']);
 
-
-// API Routes for Visitor Category
-$routes->group('api', ['filter' => 'jwt'], function ($routes) {
-    $routes->get('visitor-categories', 'Api\VisitorCategoryController::index');
-    $routes->get('visitor-categories/(:num)', 'Api\VisitorCategoryController::show/$1');
-    $routes->post('visitor-categories', 'Api\VisitorCategoryController::create');
-    $routes->put('visitor-categories/(:num)', 'Api\VisitorCategoryController::update/$1');
-    $routes->delete('visitor-categories/(:num)', 'Api\VisitorCategoryController::delete/$1');
-});
-
-// API Routes for Ticket Price
-$routes->group('api', ['filter' => 'jwt'], function ($routes) {
-    $routes->get('ticket-prices', 'Api\TicketPriceController::index');
-    $routes->get('ticket-prices/(:num)', 'Api\TicketPriceController::show/$1');
-    $routes->post('ticket-prices', 'Api\TicketPriceController::create');
-    $routes->put('ticket-prices/(:num)', 'Api\TicketPriceController::update/$1');
-    $routes->delete('ticket-prices/(:num)', 'Api\TicketPriceController::delete/$1');
+    // API Harga Tiket
+    $routes->resource('ticket-prices', ['controller' => 'Api\TicketPriceController']);
 });

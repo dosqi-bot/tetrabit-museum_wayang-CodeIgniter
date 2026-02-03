@@ -29,13 +29,66 @@ class Home extends BaseController
         return view('user/profile', ['showSidebar' => false]);
     }
 
-    public function koleksi()
+    public function admin_categories()
     {
-        return view('user/koleksi', ['showSidebar' => false]);
+        return view('admin/categories/index', ['showSidebar' => true]);
     }
 
-    public function kunjungan()
+    public function admin_categories_create()
     {
-        return view('user/kunjungan', ['showSidebar' => false]);
+        return view('admin/categories/create', ['showSidebar' => true]);
+    }
+
+    public function admin_categories_edit($id)
+    {
+        return view('admin/categories/edit', ['showSidebar' => true, 'id' => $id]);
+    }
+
+    public function admin_collections()
+    {
+        return view('admin/collections/index', ['showSidebar' => true]);
+    }
+
+    public function admin_collections_create()
+    {
+        return view('admin/collections/create', ['showSidebar' => true]);
+    }
+
+    public function admin_collections_edit($id)
+    {
+        return view('admin/collections/edit', ['showSidebar' => true, 'id' => $id]);
+    }
+
+    public function admin_ticket_prices()
+    {
+        return view('admin/ticket-prices/index', ['showSidebar' => true]);
+    }
+
+    public function admin_ticket_prices_create()
+    {
+        return view('admin/ticket-prices/create', ['showSidebar' => true]);
+    }
+
+    public function admin_ticket_prices_edit($id)
+    {
+        return view('admin/ticket-prices/edit', ['showSidebar' => true, 'id' => $id]);
+    }
+
+    public function admin_visitor_categories()
+    {
+        return view('admin/visitor_categories/index', ['showSidebar' => true]);
+    }
+
+    public function admin_visitor_categories_create()
+    {
+        return view('admin/visitor_categories/create', ['showSidebar' => true]);
+    }
+
+    public function admin_visitor_categories_edit($id)
+    {
+        return view('admin/visitor_categories/edit', [
+            'showSidebar' => true,
+            'id' => $id
+        ]);
     }
 }
