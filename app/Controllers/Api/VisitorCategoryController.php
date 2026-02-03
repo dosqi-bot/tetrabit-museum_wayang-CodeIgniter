@@ -49,6 +49,8 @@ class VisitorCategoryController extends BaseController
     // POST /api/visitor-categories
     public function create()
     {
+        $data = $this->request->getJSON(true);
+
         $rules = [
             'name' => 'required|min_length[3]'
         ];
@@ -61,7 +63,7 @@ class VisitorCategoryController extends BaseController
         }
 
         $this->visitorCategoryModel->insert([
-            'name' => $this->request->getPost('name')
+            'name' => $data['name']
         ]);
 
         return $this->response->setStatusCode(201)->setJSON([
@@ -74,22 +76,22 @@ class VisitorCategoryController extends BaseController
     // PUT /api/categories/{id}
     public function update($id)
     {
-        $visitor_category = $this->visitorCategoryModel->find($id);
+        $data = $this->request->getJSON(true);
 
-        if (!$visitor_category) {
-            return $this->response->setStatusCode(404)->setJSON([
+        $updated = $this->visitorCategoryModel->update($id, [
+            'name' => $data['name'] ?? ''
+        ]);
+
+        if (!$updated) {
+            return $this->response->setStatusCode(500)->setJSON([
                 'status'  => false,
-                'message' => 'Visitor category not found'
+                'message' => 'Failed to update visitor category'
             ]);
         }
 
-        $this->visitorCategoryModel->update($id, [
-            'name' => $this->request->getRawInput()['name'] ?? $visitor_category['name']
-        ]);
-
         return $this->response->setJSON([
             'status'  => true,
-            'message' => 'Visitor category updated'
+            'message' => 'Visitor category updated successfully'
         ]);
     }
 

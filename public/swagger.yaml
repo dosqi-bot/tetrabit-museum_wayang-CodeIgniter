@@ -397,3 +397,141 @@ paths:
       responses:
         200:
           description: Deleted
+
+  /api/operational-hours:
+    get:
+      tags:
+        - Operational Hour
+      summary: Get all operational hours
+      responses:
+        200:
+          description: Success
+
+  /api/operational-hours/{id}:
+    get:
+      tags:
+        - Operational Hour
+      summary: Get operational hour by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        200:
+          description: Success
+        404:
+          description: Not found
+    put:
+      tags:
+        - Operational Hour
+      summary: Update operational hour
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                start_day:
+                  type: string
+                end_day:
+                  type: string
+                time_open:
+                  type: string
+                time_close:
+                  type: string
+      responses:
+        200:
+          description: Updated
+
+  /api/admins:
+    get:
+      tags:
+        - Admin
+      summary: Get all admins
+      responses:
+        200:
+          description: Success
+    post:
+      tags:
+        - Admin
+      summary: Create admin
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - username
+                - password
+              properties:
+                username:
+                  type: string
+                password:
+                  type: string
+      responses:
+        201:
+          description: Created
+
+  /api/admins/{id}:
+    get:
+      tags:
+        - Admin
+      summary: Get admin by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        200:
+          description: Success
+        404:
+          description: Not found
+    put:
+      tags:
+        - Admin
+      summary: Update admin
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                username:
+                  type: string
+                password:
+                  type: string
+      responses:
+        200:
+          description: Updated
+    delete:
+      tags:
+        - Admin
+      summary: Delete admin
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        200:
+          description: Deleted

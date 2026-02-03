@@ -38,23 +38,33 @@ $routes->group('admin', function ($routes) {
     $routes->get('visitor-categories/edit/(:num)', 'Home::admin_visitor_categories_edit/$1');
 });
 
-// --- 3. API ENDPOINTS (Logic Backend dengan JWT) ---
+
+
+
+// --- API ENDPOINTS (Logic Backend with JWT) ---
+// --- FOR BACKEND, DON'T EDIT THIS PART --------
+
+// Public route for login
 $routes->post('api/login', 'Api\AuthController::login');
 
+// Protected routes with JWT filter
 $routes->group('api', ['filter' => 'jwt'], function ($routes) {
-    // API Kategori
-    $routes->get('categories', 'Api\CategoryController::index');
-    $routes->get('categories/(:num)', 'Api\CategoryController::show/$1');
-    $routes->post('categories', 'Api\CategoryController::create');
-    $routes->put('categories/(:num)', 'Api\CategoryController::update/$1');
-    $routes->delete('categories/(:num)', 'Api\CategoryController::delete/$1');
+    // API Routes for Category
+    $routes->resource('categories', ['controller' => 'Api\CategoryController']);
 
-    // API Koleksi
+    // API Routes for Collection
     $routes->resource('collections', ['controller' => 'Api\CollectionController']);
+    $routes->post('collections/(:num)', 'Api\CollectionController::update/$1');
 
-    // API Kategori Pengunjung
+    // API Routes for Visitor Category
     $routes->resource('visitor-categories', ['controller' => 'Api\VisitorCategoryController']);
 
-    // API Harga Tiket
+    // API Routes for Ticket Price
     $routes->resource('ticket-prices', ['controller' => 'Api\TicketPriceController']);
+
+    // API Routes for Operational Hour
+    $routes->resource('operational-hours', ['controller' => 'Api\OperationalHourController']);
+
+    // API Routes for Admin
+    $routes->resource('admins', ['controller' => 'Api\AdminController']);
 });

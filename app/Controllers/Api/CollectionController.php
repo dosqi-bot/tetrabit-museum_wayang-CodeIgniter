@@ -114,18 +114,18 @@ class CollectionController extends BaseController
             ]);
         }
 
-        $image = $this->request->getFile('image');
+        $image     = $this->request->getFile('image');
         $imageName = $collection['image'];
 
         if ($image && $image->isValid() && !$image->hasMoved()) {
 
-            $oldPath = 'uploads/collections/' . $collection['image'];
+            $oldPath = WRITEPATH . 'uploads/collections/' . $collection['image'];
             if (file_exists($oldPath)) {
                 unlink($oldPath);
             }
 
             $imageName = $image->getRandomName();
-            $image->move('uploads/collections', $imageName);
+            $image->move(WRITEPATH . 'uploads/collections', $imageName);
         }
 
         $this->collectionModel->update($id, [
