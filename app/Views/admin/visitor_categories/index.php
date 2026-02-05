@@ -20,6 +20,7 @@
 
 <script>
     async function loadVisitorCategories() {
+        const token = localStorage.getItem('access_token');
         const response = await fetch('<?= base_url('api/visitor-categories') ?>', {
             headers: {
                 'Authorization': `Bearer ${token}`

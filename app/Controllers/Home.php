@@ -91,4 +91,17 @@ class Home extends BaseController
             'id' => $id
         ]);
     }
+
+    public function admin_operational_hours()
+    {
+        return view('admin/operational_hours/index', ['showSidebar' => true]);
+    }
+
+    public function admin_operational_hours_edit($id)
+    {
+        return view('admin/operational_hours/edit', [
+            'showSidebar' => true,
+            'id' => $id
+        ]);
+    }
 }

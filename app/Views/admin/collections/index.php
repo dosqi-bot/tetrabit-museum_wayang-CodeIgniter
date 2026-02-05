@@ -21,31 +21,46 @@
 
 <script>
     async function loadCollections() {
-        const response = await fetch('<?= base_url('api/collections') ?>', {
-            headers: {
-                'Authorization': `Bearer ${token}`
-            }
-        });
-        const result = await response.json();
+        // Tambahkan baris ini di dalam fungsi agar mandiri
+        const token = localStorage.getItem('access_token');
 
-        const tableBody = document.getElementById('collectionTableBody');
-        tableBody.innerHTML = result.data.map(item => `
-            <tr style="border-bottom: 1px solid #eee;">
-                <td style="padding: 12px;">
-                    <img src="<?= base_url('uploads/collections') ?>/${item.image}" style="width: 60px; height: 60px; object-fit: cover; border-radius: 5px; background: #eee;">
-                </td>
-                <td style="padding: 12px;"><strong>${item.name}</strong></td>
-                <td style="padding: 12px;"><span style="background: #eee; padding: 3px 8px; border-radius: 4px; font-size: 0.8rem;">${item.category_name}</span></td>
-                <td style="padding: 12px;">
-                    <a href="<?= base_url('admin/collections/edit') ?>/${item.id}" style="color: #007bff; margin-right: 10px;">Edit</a>
-                    <a href="#" onclick="deleteCollection(${item.id})" style="color: #dc3545;">Hapus</a>
-                </td>
-            </tr>
-        `).join('');
+        try {
+            const response = await fetch('<?= base_url('api/collections') ?>', {
+                headers: {
+                    'Authorization': `Bearer ${token}`
+                }
+            });
+            const result = await response.json();
+
+            if (result.status) {
+                const tableBody = document.getElementById('collectionTableBody');
+                tableBody.innerHTML = result.data.map(item => `
+                    <tr style="border-bottom: 1px solid #eee;">
+                        <td style="padding: 12px;">
+                            <img src="<?= base_url('uploads/collections') ?>/${item.image}" 
+                                 style="width: 60px; height: 60px; object-fit: cover; border-radius: 5px; background: #eee;">
+                        </td>
+                        <td style="padding: 12px;"><strong>${item.name}</strong></td>
+                        <td style="padding: 12px;">
+                            <span style="background: #eee; padding: 3px 8px; border-radius: 4px; font-size: 0.8rem;">
+                                ${item.category_name}
+                            </span>
+                        </td>
+                        <td style="padding: 12px;">
+                            <a href="<?= base_url('admin/collections/edit') ?>/${item.id}" style="color: #007bff; margin-right: 10px;">Edit</a>
+                            <a href="#" onclick="deleteCollection(${item.id})" style="color: #dc3545;">Hapus</a>
+                        </td>
+                    </tr>
+                `).join('');
+            }
+        } catch (error) {
+            console.error("Gagal memuat data koleksi:", error);
+        }
     }
 
     async function deleteCollection(id) {
         if (!confirm('Hapus koleksi ini?')) return;
+        const token = localStorage.getItem('access_token'); // Tambahkan juga di sini
         const response = await fetch(`<?= base_url('api/collections') ?>/${id}`, {
             method: 'DELETE',
             headers: {
@@ -55,6 +70,7 @@
         const result = await response.json();
         if (result.status) loadCollections();
     }
+
     loadCollections();
 </script>
 <?= $this->endSection() ?>

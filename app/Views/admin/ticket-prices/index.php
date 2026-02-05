@@ -21,6 +21,7 @@
 
 <script>
     async function loadTicketPrices() {
+        const token = localStorage.getItem('access_token');
         const response = await fetch('<?= base_url('api/ticket-prices') ?>', {
             headers: {
                 'Authorization': `Bearer ${token}`

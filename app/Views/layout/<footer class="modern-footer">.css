@@ -1,0 +1,371 @@
+<footer class="modern-footer">
+    <div class="footer-container">
+        <div class="footer-main">
+            <div class="footer-brand">
+                <div class="logo-container">
+                    <i class="fas fa-theater-masks"></i>
+                    <span class="logo-text">Museum Wayang</span>
+                </div>
+                <p class="footer-description">
+                    Melestarikan warisan budaya wayang Indonesia melalui teknologi modern.
+                </p>
+                <div class="social-links">
+                    <a href="#" class="social-link" aria-label="Facebook">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="#" class="social-link" aria-label="Instagram">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="#" class="social-link" aria-label="Twitter">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                    <a href="#" class="social-link" aria-label="YouTube">
+                        <i class="fab fa-youtube"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="footer-links">
+                <div class="link-group">
+                    <h4 class="link-title">Navigasi</h4>
+                    <a href="<?= base_url('/') ?>" class="footer-link">Beranda</a>
+                    <a href="<?= base_url('koleksi') ?>" class="footer-link">Koleksi</a>
+                    <a href="<?= base_url('kunjungan') ?>" class="footer-link">Kunjungan</a>
+                    <a href="<?= base_url('tentang') ?>" class="footer-link">Tentang Kami</a>
+                </div>
+
+                <div class="link-group">
+                    <h4 class="link-title">Kategori Wayang</h4>
+                    <a href="#" class="footer-link">Wayang Kulit</a>
+                    <a href="#" class="footer-link">Wayang Golek</a>
+                    <a href="#" class="footer-link">Wayang Orang</a>
+                    <a href="#" class="footer-link">Wayang Beber</a>
+                </div>
+
+                <div class="link-group">
+                    <h4 class="link-title">Layanan</h4>
+                    <a href="#" class="footer-link">Pemesanan Tiket</a>
+                    <a href="#" class="footer-link">Tur Virtual</a>
+                    <a href="#" class="footer-link">Edukasi</a>
+                    <a href="#" class="footer-link">Kontak</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div class="copyright">
+                &copy; <?= date('Y') ?> Museum Wayang. Semua hak dilindungi.
+            </div>
+            <div class="footer-extra">
+                <a href="#" class="extra-link">Kebijakan Privasi</a>
+                <span class="separator">•</span>
+                <a href="#" class="extra-link">Syarat & Ketentuan</a>
+                <span class="separator">•</span>
+                <a href="#" class="extra-link">Peta Situs</a>
+            </div>
+        </div>
+
+        <!-- Back to Top Button -->
+        <button class="back-to-top" id="backToTop" aria-label="Kembali ke atas">
+            <i class="fas fa-chevron-up"></i>
+        </button>
+    </div>
+</footer>
+
+<style>
+    .modern-footer {
+        background: linear-gradient(180deg, #222 0%, #111 100%);
+        color: #ccc;
+        padding: 50px 0 20px;
+        position: relative;
+        border-top: 3px solid #dd4814;
+        margin-top: auto;
+    }
+
+    .modern-footer::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, #dd4814, transparent);
+    }
+
+    .footer-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+        position: relative;
+    }
+
+    .footer-main {
+        display: grid;
+        grid-template-columns: 1fr 2fr;
+        gap: 50px;
+        margin-bottom: 40px;
+    }
+
+    .footer-brand {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .logo-container {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 20px;
+    }
+
+    .logo-container i {
+        font-size: 2.5rem;
+        color: #dd4814;
+        background: rgba(221, 72, 20, 0.1);
+        padding: 15px;
+        border-radius: 12px;
+    }
+
+    .logo-text {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: white;
+        letter-spacing: 0.5px;
+    }
+
+    .footer-description {
+        font-size: 0.95rem;
+        line-height: 1.6;
+        color: #aaa;
+        margin-bottom: 25px;
+    }
+
+    .social-links {
+        display: flex;
+        gap: 15px;
+    }
+
+    .social-link {
+        width: 40px;
+        height: 40px;
+        border-radius: 10px;
+        background: rgba(255, 255, 255, 0.05);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #ccc;
+        text-decoration: none;
+        transition: all 0.3s ease;
+    }
+
+    .social-link:hover {
+        background: #dd4814;
+        color: white;
+        transform: translateY(-3px);
+    }
+
+    .footer-links {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 40px;
+    }
+
+    .link-group {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .link-title {
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: white;
+        margin-bottom: 20px;
+        position: relative;
+        padding-bottom: 10px;
+    }
+
+    .link-title::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 40px;
+        height: 2px;
+        background: #dd4814;
+    }
+
+    .footer-link {
+        color: #bbb;
+        text-decoration: none;
+        font-size: 0.9rem;
+        padding: 8px 0;
+        transition: all 0.3s ease;
+        position: relative;
+        padding-left: 0;
+    }
+
+    .footer-link:hover {
+        color: #dd4814;
+        padding-left: 10px;
+    }
+
+    .footer-link::before {
+        content: '→';
+        position: absolute;
+        left: -15px;
+        opacity: 0;
+        transition: all 0.3s ease;
+        color: #dd4814;
+    }
+
+    .footer-link:hover::before {
+        left: 0;
+        opacity: 1;
+    }
+
+    .footer-bottom {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-top: 25px;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+
+    .copyright {
+        font-size: 0.85rem;
+        color: #888;
+    }
+
+    .footer-extra {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+    }
+
+    .extra-link {
+        color: #aaa;
+        text-decoration: none;
+        font-size: 0.8rem;
+        transition: color 0.3s ease;
+    }
+
+    .extra-link:hover {
+        color: #dd4814;
+    }
+
+    .separator {
+        color: #666;
+        font-size: 0.8rem;
+    }
+
+    .back-to-top {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        background: #dd4814;
+        color: white;
+        border: none;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(20px);
+        transition: all 0.4s ease;
+        box-shadow: 0 5px 20px rgba(221, 72, 20, 0.3);
+        z-index: 1000;
+    }
+
+    .back-to-top.visible {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+    }
+
+    .back-to-top:hover {
+        background: #ff6b35;
+        transform: translateY(-5px);
+        box-shadow: 0 8px 25px rgba(221, 72, 20, 0.4);
+    }
+
+    /* Responsive Design */
+    @media (max-width: 992px) {
+        .footer-main {
+            grid-template-columns: 1fr;
+            gap: 40px;
+        }
+
+        .footer-links {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+
+    @media (max-width: 768px) {
+        .footer-links {
+            grid-template-columns: 1fr;
+            gap: 30px;
+        }
+
+        .footer-bottom {
+            flex-direction: column;
+            text-align: center;
+        }
+
+        .back-to-top {
+            bottom: 20px;
+            right: 20px;
+            width: 45px;
+            height: 45px;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .footer-container {
+            padding: 0 15px;
+        }
+
+        .logo-container i {
+            font-size: 2rem;
+            padding: 12px;
+        }
+
+        .logo-text {
+            font-size: 1.2rem;
+        }
+    }
+</style>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const backToTopBtn = document.getElementById('backToTop');
+
+        // Show/hide back to top button
+        window.addEventListener('scroll', function() {
+            if (window.pageYOffset > 300) {
+                backToTopBtn.classList.add('visible');
+            } else {
+                backToTopBtn.classList.remove('visible');
+            }
+        });
+
+        // Back to top functionality
+        backToTopBtn.addEventListener('click', function() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Current year for copyright
+        const yearSpan = document.getElementById('currentYear');
+        if (yearSpan) {
+            yearSpan.textContent = new Date().getFullYear();
+        }
+    });
+</script>
