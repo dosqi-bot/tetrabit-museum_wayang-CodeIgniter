@@ -518,8 +518,8 @@
         </div>
 
         <!-- Background Image -->
-        <img src="https://images.unsplash.com/photo-1583244532610-2ca22477182b?q=80&w=2070"
-            class="absolute inset-0 w-full h-full object-cover"
+        <img src="<?= base_url('assets/4420440.jpg') ?>"
+            class="absolute inset-0 w-full h-400px object-cover"
             alt="Wayang Performance"
             loading="lazy">
 
@@ -618,28 +618,6 @@
                         </p>
                     </div>
                 </div>
-
-                <!-- Ticket Prices -->
-                <div class="ticket-card p-8 shadow-2xl relative z-10">
-                    <div class="relative z-20">
-                        <div class="flex items-center mb-8">
-                            <div class="w-12 h-12 rounded-xl bg-white/20 backdrop-blur-sm flex items-center justify-center mr-4 border border-white/30">
-                                <i class="fas fa-ticket-alt text-2xl text-white"></i>
-                            </div>
-                            <h3 class="font-serif text-2xl text-white">Harga Tiket</h3>
-                        </div>
-                        <div id="sidebar-ticket-container" class="space-y-4">
-                            <!-- Data will be loaded here -->
-                        </div>
-                        <div class="mt-8 pt-6 border-t border-white/20">
-                            <a href="#" class="inline-flex items-center text-white/80 hover:text-white text-sm transition-colors">
-                                <i class="fas fa-shopping-cart mr-2"></i>
-                                Pesan Tiket Online
-                                <i class="fas fa-arrow-right ml-2"></i>
-                            </a>
-                        </div>
-                    </div>
-                </div>
             </div>
         </div>
 
@@ -670,6 +648,27 @@
                     Muat Lebih Banyak
                 </button>
             </div> -->
+        </div>
+
+        <!-- Ticket Prices -->
+        <div class="ticket-card p-8 mt-10 shadow-2xl relative z-10">
+            <div class="relative z-20">
+                <div class="flex items-center mb-8">
+                    <div class="w-12 h-12 rounded-xl bg-white/20 backdrop-blur-sm flex items-center justify-center mr-4 border border-white/30">
+                        <i class="fas fa-ticket-alt text-2xl text-white"></i>
+                    </div>
+                    <h3 class="font-serif text-2xl text-white">Harga Tiket</h3>
+                </div>
+                <div id="sidebar-ticket-container" class="space-y-4">
+                </div>
+                <!-- <div class="mt-8 pt-6 border-t border-white/20">
+                    <a href="#" class="inline-flex items-center text-white/80 hover:text-white text-sm transition-colors">
+                        <i class="fas fa-shopping-cart mr-2"></i>
+                        Pesan Tiket Online
+                        <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div> -->
+            </div>
         </div>
     </div>
 

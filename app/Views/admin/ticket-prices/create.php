@@ -26,6 +26,8 @@
 </div>
 
 <script>
+    const token = localStorage.getItem('access_token');
+    const baseUrl = '<?= base_url() ?>';
     async function loadVisitorCategories() {
         const response = await fetch('<?= base_url('api/visitor-categories') ?>', {
             headers: {
