@@ -23,11 +23,12 @@
 </div>
 
 <script>
+    const token = localStorage.getItem('access_token');
     const visitorCatId = '<?= $id ?>';
     const loadingMsg = document.getElementById('loading-msg');
     const editForm = document.getElementById('editVisitorCategoryForm');
 
-    // 1. Ambil Data Detail
+
     async function getDetail() {
         try {
             const response = await fetch(`<?= base_url('api/visitor-categories') ?>/${visitorCatId}`, {
@@ -46,7 +47,7 @@
         }
     }
 
-    // 2. Kirim Update (PUT)
+
     editForm.addEventListener('submit', async (e) => {
         e.preventDefault();
         const btn = document.getElementById('updateBtn');
@@ -57,9 +58,11 @@
                 method: 'PUT',
                 headers: {
                     'Authorization': `Bearer ${token}`,
-                    'Content-Type': 'application/x-www-form-urlencoded'
+
+                    'Content-Type': 'application/json'
                 },
-                body: new URLSearchParams({
+
+                body: JSON.stringify({
                     'name': document.getElementById('editCatName').value
                 })
             });
@@ -68,9 +71,12 @@
             if (result.status) {
                 alert('Kategori berhasil diperbarui!');
                 window.location.href = '<?= base_url('admin/visitor-categories') ?>';
+            } else {
+                alert('Gagal: ' + (result.message || 'Terjadi kesalahan sistem'));
             }
         } catch (error) {
-            alert('Gagal menyimpan data.');
+            console.error("Update Error:", error);
+            alert('Gagal menyimpan data. Periksa koneksi.');
         } finally {
             btn.disabled = false;
         }

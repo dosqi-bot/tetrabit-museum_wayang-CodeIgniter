@@ -26,10 +26,11 @@
 </div>
 
 <script>
+    const token = localStorage.getItem('access_token');
     const ticketId = '<?= $id ?>';
 
     async function initEdit() {
-        // Load Categories
+
         const catRes = await fetch('<?= base_url('api/visitor-categories') ?>', {
             headers: {
                 'Authorization': `Bearer ${token}`
@@ -38,7 +39,7 @@
         const catResult = await catRes.json();
         document.getElementById('editVisitorCatId').innerHTML = catResult.data.map(cat => `<option value="${cat.id}">${cat.name}</option>`).join('');
 
-        // Load Ticket Data
+
         const res = await fetch(`<?= base_url('api/ticket-prices') ?>/${ticketId}`, {
             headers: {
                 'Authorization': `Bearer ${token}`

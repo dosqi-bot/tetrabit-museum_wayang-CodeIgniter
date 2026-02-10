@@ -30,45 +30,72 @@
 </div>
 
 <script>
-    // Load kategori untuk dropdown
+    // Fungsi untuk mengambil data kategori dari API
     async function loadCategories() {
-        const response = await fetch('<?= base_url('api/categories') ?>', {
-            headers: {
-                'Authorization': `Bearer ${token}`
+        // Ambil token langsung dari localStorage agar aman
+        const localToken = localStorage.getItem('access_token');
+
+        try {
+            const response = await fetch('<?= base_url('api/categories') ?>', {
+                headers: {
+
+                    'Authorization': `Bearer ${localToken}`
+                }
+            });
+
+            const result = await response.json();
+            const select = document.getElementById('categorySelect');
+
+            if (result.status && result.data) {
+
+                select.innerHTML = '<option value="">-- Pilih Kategori --</option>' +
+                    result.data.map(cat => `<option value="${cat.id}">${cat.name}</option>`).join('');
+            } else {
+                console.error("Gagal mengambil data: ", result.message);
+                select.innerHTML = '<option value="">Gagal memuat kategori</option>';
             }
-        });
-        const result = await response.json();
-        const select = document.getElementById('categorySelect');
-        select.innerHTML = '<option value="">-- Pilih Kategori --</option>' +
-            result.data.map(cat => `<option value="${cat.id}">${cat.name}</option>`).join('');
+        } catch (err) {
+            console.error("Kesalahan koneksi API Kategori:", err);
+            document.getElementById('categorySelect').innerHTML = '<option value="">Error Koneksi</option>';
+        }
     }
+
 
     document.getElementById('addCollectionForm').addEventListener('submit', async (e) => {
         e.preventDefault();
         const saveBtn = document.getElementById('saveBtn');
+        const localToken = localStorage.getItem('access_token');
+
         saveBtn.disabled = true;
         saveBtn.innerText = 'Mengupload...';
 
-        const formData = new FormData(e.target); // Gunakan FormData untuk file upload
+        const formData = new FormData(e.target);
 
         try {
             const response = await fetch('<?= base_url('api/collections') ?>', {
                 method: 'POST',
                 headers: {
-                    'Authorization': `Bearer ${token}`
-                }, // Content-Type otomatis diatur oleh browser untuk FormData
+                    'Authorization': `Bearer ${localToken}`
+                },
                 body: formData
             });
+
             const result = await response.json();
-            if (result.status) window.location.href = '<?= base_url('admin/collections') ?>';
-            else alert('Gagal: ' + JSON.stringify(result.errors));
+            if (result.status) {
+                alert('Koleksi berhasil disimpan!');
+                window.location.href = '<?= base_url('admin/collections') ?>';
+            } else {
+                alert('Gagal simpan: ' + JSON.stringify(result.errors || result.message));
+            }
         } catch (err) {
-            alert('Terjadi kesalahan koneksi');
+            alert('Terjadi kesalahan koneksi saat menyimpan');
         } finally {
             saveBtn.disabled = false;
             saveBtn.innerText = 'Simpan Koleksi';
         }
     });
+
+
     loadCategories();
 </script>
 <?= $this->endSection() ?>

@@ -47,47 +47,70 @@
 </div>
 
 <script>
+    const token = localStorage.getItem('access_token');
     const collectionId = '<?= $id ?>';
-    // Variabel 'token' sudah ada secara global dari header.php
 
     async function initPage() {
+        const loadingStatus = document.getElementById('loading-status');
+
+
+        if (!token) {
+            loadingStatus.innerHTML = '<span style="color:red;">Sesi berakhir. Silakan login kembali.</span>';
+            return;
+        }
+
         try {
-            // 1. Load Categories
+
             const catRes = await fetch('<?= base_url('api/categories') ?>', {
                 headers: {
                     'Authorization': `Bearer ${token}`
                 }
             });
             const catResult = await catRes.json();
-            const select = document.getElementById('editCategorySelect');
-            select.innerHTML = catResult.data.map(cat => `<option value="${cat.id}">${cat.name}</option>`).join('');
 
-            // 2. Load Collection Detail
+            if (catResult.status && catResult.data) {
+                const select = document.getElementById('editCategorySelect');
+                select.innerHTML = '<option value="">-- Pilih Kategori --</option>' +
+                    catResult.data.map(cat => `<option value="${cat.id}">${cat.name}</option>`).join('');
+            }
+
+            // 2. Load Detail Koleksi
             const colRes = await fetch(`<?= base_url('api/collections') ?>/${collectionId}`, {
                 headers: {
                     'Authorization': `Bearer ${token}`
                 }
             });
+
+
+            if (colRes.status === 404) {
+                loadingStatus.innerHTML = '<span style="color:red;">Gagal: Fungsi show() di Controller tidak ditemukan atau data hilang.</span>';
+                return;
+            }
+
             const colResult = await colRes.json();
 
-            if (colResult.status) {
+            if (colResult.status && colResult.data) {
                 const data = colResult.data;
                 document.getElementById('editName').value = data.name;
                 document.getElementById('editCategorySelect').value = data.category_id;
                 document.getElementById('editDesc').value = data.desc;
                 document.getElementById('editVideo').value = data.video_url || '';
 
+                // Preview Gambar
                 document.getElementById('currentImagePreview').innerHTML = `
-                    <img src="<?= base_url('uploads/collections') ?>/${data.image}" style="width: 150px; border-radius: 8px; border: 1px solid #eee;">
+                    <img src="<?= base_url('uploads/collections') ?>/${data.image}" 
+                         style="width: 150px; border-radius: 8px; border: 1px solid #eee;">
                 `;
 
-                document.getElementById('loading-status').style.display = 'none';
+                loadingStatus.style.display = 'none';
                 document.getElementById('editCollectionForm').style.display = 'block';
             }
         } catch (err) {
-            document.getElementById('loading-status').innerHTML = '<span style="color:red;">Gagal memuat data.</span>';
+            console.error("Init Error:", err);
+            loadingStatus.innerHTML = '<span style="color:red;">Gagal memuat data. Periksa koneksi API.</span>';
         }
     }
+
 
     document.getElementById('editCollectionForm').addEventListener('submit', async (e) => {
         e.preventDefault();
@@ -96,13 +119,11 @@
         btn.innerText = 'Menyimpan...';
 
         const formData = new FormData(e.target);
-        // Karena CI4 multipart terkadang sulit menerima PUT murni via FormData, 
-        // kita kirim via POST dengan spoofing _method agar diterima controller update()
         formData.append('_method', 'PUT');
 
         try {
             const response = await fetch(`<?= base_url('api/collections') ?>/${collectionId}`, {
-                method: 'POST', // Spoofing method
+                method: 'POST',
                 headers: {
                     'Authorization': `Bearer ${token}`
                 },
@@ -113,7 +134,7 @@
                 alert('Koleksi berhasil diperbarui!');
                 window.location.href = '<?= base_url('admin/collections') ?>';
             } else {
-                alert('Error: ' + JSON.stringify(result.errors || result.message));
+                alert('Gagal: ' + JSON.stringify(result.errors || result.message));
             }
         } catch (err) {
             alert('Terjadi kesalahan jaringan');

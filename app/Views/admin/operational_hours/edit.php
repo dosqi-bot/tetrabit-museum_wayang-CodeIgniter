@@ -28,6 +28,8 @@
 </div>
 
 <script>
+    const token = localStorage.getItem('access_token');
+
     const opsId = '<?= $id ?>';
 
     async function getOpsDetail() {

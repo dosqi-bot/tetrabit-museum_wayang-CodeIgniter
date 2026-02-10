@@ -8,17 +8,251 @@
 
     <script src="https://cdn.tailwindcss.com"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
 
     <style>
-        .modern-footer {
-            background: linear-gradient(180deg, #222 0%, #111 100%);
-            color: #ccc;
-            padding: 50px 0 20px;
+        :root {
+            --primary: #C53030;
+            --primary-dark: #9B2C2C;
+            --secondary: #D69E2E;
+            --accent: #2D3748;
+            --light: #F7FAFC;
+            --dark: #1A202C;
+            --gradient-primary: linear-gradient(135deg, #C53030 0%, #DD6B20 100%);
+            --gradient-secondary: linear-gradient(135deg, #2D3748 0%, #4A5568 100%);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #fdf6e3 0%, #fffaf0 100%);
+            background-attachment: fixed;
+            min-height: 100vh;
             position: relative;
-            border-top: 3px solid #dd4814;
-            margin-top: auto;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image:
+                radial-gradient(circle at 20% 80%, rgba(197, 48, 48, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(214, 158, 46, 0.05) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .font-serif {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .wayang-pattern {
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23C53030' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        /* Modern Navigation */
+        .nav-glass {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(221, 72, 20, 0.1);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.08);
+        }
+
+        .nav-logo {
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            position: relative;
+            display: inline-block;
+        }
+
+        .nav-logo::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--gradient-primary);
+            border-radius: 2px;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            position: relative;
+            overflow: hidden;
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-overlay {
+            background: linear-gradient(135deg, rgba(29, 29, 29, 0.9) 0%, rgba(29, 29, 29, 0.7) 50%, rgba(221, 72, 20, 0.3) 100%);
+        }
+
+        .hero-title {
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            position: relative;
+            display: inline-block;
+        }
+
+        .hero-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: var(--secondary);
+            border-radius: 2px;
+        }
+
+        /* Cards */
+        .card-hover {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid rgba(221, 72, 20, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card-hover::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.7s;
+        }
+
+        .card-hover:hover::before {
+            left: 100%;
+        }
+
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(221, 72, 20, 0.15);
+            border-color: rgba(221, 72, 20, 0.3);
+        }
+
+        .category-card {
+            background: linear-gradient(145deg, #ffffff, #f5f5f5);
+            border-radius: 24px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .category-icon {
+            background: var(--gradient-primary);
+            color: white;
+            border-radius: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .category-card:hover .category-icon {
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 0 10px 20px rgba(197, 48, 48, 0.3);
+        }
+
+        /* Collection Cards */
+        .collection-card {
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            position: relative;
+            isolation: isolate;
+        }
+
+        .collection-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(45deg, transparent 40%, rgba(221, 72, 20, 0.05) 100%);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .collection-image {
+            height: 280px;
+            object-fit: cover;
+            transition: transform 1s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .collection-card:hover .collection-image {
+            transform: scale(1.08);
+        }
+
+        .collection-overlay {
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.8) 0%, transparent 40%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .collection-card:hover .collection-overlay {
+            opacity: 1;
+        }
+
+        /* Sidebar Cards */
+        .info-card {
+            background: linear-gradient(145deg, #ffffff, #f8f9fa);
+            border-radius: 24px;
+            border: 1px solid rgba(221, 72, 20, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .info-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gradient-primary);
+        }
+
+        .ticket-card {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            border-radius: 24px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .ticket-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Modern Footer */
+        .modern-footer {
+            background: var(--gradient-secondary);
+            position: relative;
+            overflow: hidden;
         }
 
         .modern-footer::before {
@@ -28,440 +262,549 @@
             left: 0;
             right: 0;
             height: 1px;
-            background: linear-gradient(90deg, transparent, #dd4814, transparent);
+            background: linear-gradient(90deg, transparent, var(--secondary), transparent);
         }
 
-        .footer-container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 20px;
+        .footer-wave {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            overflow: hidden;
+            line-height: 0;
+        }
+
+        .footer-wave svg {
             position: relative;
-        }
-
-        .footer-main {
-            display: grid;
-            grid-template-columns: 1fr 2fr;
-            gap: 50px;
-            margin-bottom: 40px;
-        }
-
-        .footer-brand {
-            display: flex;
-            flex-direction: column;
-        }
-
-        .logo-container {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            margin-bottom: 20px;
-        }
-
-        .logo-container i {
-            font-size: 2.5rem;
-            color: #dd4814;
-            background: rgba(221, 72, 20, 0.1);
-            padding: 15px;
-            border-radius: 12px;
-        }
-
-        .logo-text {
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: white;
-            letter-spacing: 0.5px;
-        }
-
-        .footer-description {
-            font-size: 0.95rem;
-            line-height: 1.6;
-            color: #aaa;
-            margin-bottom: 25px;
-        }
-
-        .social-links {
-            display: flex;
-            gap: 15px;
-        }
-
-        .social-link {
-            width: 40px;
+            display: block;
+            width: calc(100% + 1.3px);
             height: 40px;
-            border-radius: 10px;
-            background: rgba(255, 255, 255, 0.05);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: #ccc;
-            text-decoration: none;
-            transition: all 0.3s ease;
         }
 
-        .social-link:hover {
-            background: #dd4814;
-            color: white;
-            transform: translateY(-3px);
+        .footer-wave .shape-fill {
+            fill: #FFFFFF;
         }
 
-        .footer-links {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 40px;
-        }
+        /* Animations */
+        @keyframes float {
 
-        .link-group {
-            display: flex;
-            flex-direction: column;
-        }
-
-        .link-title {
-            font-size: 1.1rem;
-            font-weight: 600;
-            color: white;
-            margin-bottom: 20px;
-            position: relative;
-            padding-bottom: 10px;
-        }
-
-        .link-title::after {
-            content: '';
-            position: absolute;
-            left: 0;
-            bottom: 0;
-            width: 40px;
-            height: 2px;
-            background: #dd4814;
-        }
-
-        .footer-link {
-            color: #bbb;
-            text-decoration: none;
-            font-size: 0.9rem;
-            padding: 8px 0;
-            transition: all 0.3s ease;
-            position: relative;
-            padding-left: 0;
-        }
-
-        .footer-link:hover {
-            color: #dd4814;
-            padding-left: 10px;
-        }
-
-        .footer-link::before {
-            content: '→';
-            position: absolute;
-            left: -15px;
-            opacity: 0;
-            transition: all 0.3s ease;
-            color: #dd4814;
-        }
-
-        .footer-link:hover::before {
-            left: 0;
-            opacity: 1;
-        }
-
-        .footer-bottom {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding-top: 25px;
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
-            flex-wrap: wrap;
-            gap: 20px;
-        }
-
-        .copyright {
-            font-size: 0.85rem;
-            color: #888;
-        }
-
-        .footer-extra {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-        }
-
-        .extra-link {
-            color: #aaa;
-            text-decoration: none;
-            font-size: 0.8rem;
-            transition: color 0.3s ease;
-        }
-
-        .extra-link:hover {
-            color: #dd4814;
-        }
-
-        .separator {
-            color: #666;
-            font-size: 0.8rem;
-        }
-
-        .back-to-top {
-            position: fixed;
-            bottom: 30px;
-            right: 30px;
-            width: 50px;
-            height: 50px;
-            border-radius: 50%;
-            background: #dd4814;
-            color: white;
-            border: none;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            opacity: 0;
-            visibility: hidden;
-            transform: translateY(20px);
-            transition: all 0.4s ease;
-            box-shadow: 0 5px 20px rgba(221, 72, 20, 0.3);
-            z-index: 1000;
-        }
-
-        .back-to-top.visible {
-            opacity: 1;
-            visibility: visible;
-            transform: translateY(0);
-        }
-
-        .back-to-top:hover {
-            background: #ff6b35;
-            transform: translateY(-5px);
-            box-shadow: 0 8px 25px rgba(221, 72, 20, 0.4);
-        }
-
-        /* Responsive Design */
-        @media (max-width: 992px) {
-            .footer-main {
-                grid-template-columns: 1fr;
-                gap: 40px;
+            0%,
+            100% {
+                transform: translateY(0px);
             }
 
-            .footer-links {
-                grid-template-columns: repeat(2, 1fr);
+            50% {
+                transform: translateY(-20px);
             }
         }
 
-        @media (max-width: 768px) {
-            .footer-links {
-                grid-template-columns: 1fr;
-                gap: 30px;
+        @keyframes pulse-glow {
+
+            0%,
+            100% {
+                box-shadow: 0 0 20px rgba(221, 72, 20, 0.3);
             }
 
-            .footer-bottom {
-                flex-direction: column;
-                text-align: center;
-            }
-
-            .back-to-top {
-                bottom: 20px;
-                right: 20px;
-                width: 45px;
-                height: 45px;
+            50% {
+                box-shadow: 0 0 40px rgba(221, 72, 20, 0.6);
             }
         }
 
-        @media (max-width: 480px) {
-            .footer-container {
-                padding: 0 15px;
-            }
-
-            .logo-container i {
-                font-size: 2rem;
-                padding: 12px;
-            }
-
-            .logo-text {
-                font-size: 1.2rem;
-            }
+        .float-animation {
+            animation: float 6s ease-in-out infinite;
         }
 
-        body {
-            font-family: 'Poppins', sans-serif;
-            margin: 0;
-            padding: 0;
-        }
-
-        .font-serif {
-            font-family: 'Playfair Display', serif;
-        }
-
-        /* Smooth Scroll */
-        html {
-            scroll-behavior: smooth;
+        .pulse-glow {
+            animation: pulse-glow 2s ease-in-out infinite;
         }
 
         /* Custom Scrollbar */
         ::-webkit-scrollbar {
-            width: 8px;
+            width: 10px;
         }
 
         ::-webkit-scrollbar-track {
             background: #f1f1f1;
+            border-radius: 10px;
         }
 
         ::-webkit-scrollbar-thumb {
-            background: #dd4814;
+            background: var(--gradient-primary);
             border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--primary-dark);
+        }
+
+        /* Loading States */
+        .loading-shimmer {
+            background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+            background-size: 200% 100%;
+            animation: shimmer 1.5s infinite;
+        }
+
+        @keyframes shimmer {
+            0% {
+                background-position: -200% 0;
+            }
+
+            100% {
+                background-position: 200% 0;
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero-section {
+                min-height: 70vh;
+            }
+
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .collection-image {
+                height: 200px;
+            }
+        }
+
+        /* Section Dividers */
+        .section-divider {
+            position: relative;
+            height: 60px;
+            background: linear-gradient(to right, transparent, var(--primary), transparent);
+            opacity: 0.1;
+            margin: 4rem 0;
+        }
+
+        /* Interactive Elements */
+        .btn-primary {
+            background: var(--gradient-primary);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            padding: 15px 40px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.7s;
+        }
+
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(197, 48, 48, 0.4);
+        }
+
+        /* Tooltip Styles */
+        .tooltip {
+            position: relative;
+        }
+
+        .tooltip:hover::after {
+            content: attr(data-tooltip);
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--dark);
+            color: white;
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-size: 12px;
+            white-space: nowrap;
+            z-index: 1000;
+            margin-bottom: 8px;
+        }
+
+        .tooltip:hover::before {
+            content: '';
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            border: 6px solid transparent;
+            border-top-color: var(--dark);
+            margin-bottom: 2px;
+            z-index: 1000;
         }
     </style>
 </head>
 
-<body class="bg-gray-50">
+<body class="wayang-pattern">
 
-    <nav class="sticky top-0 z-50 bg-white shadow-md border-b border-gray-100">
-        <div class="max-w-7xl mx-auto px-6 h-20 flex justify-between items-center">
-            <div class="flex items-center gap-3">
-                <div class="bg-[#dd4814] p-2 rounded-lg text-white">
-                    <i class="fas fa-theater-masks text-xl"></i>
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-50 nav-glass">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex items-center space-x-3">
+                    <div class="relative">
+                        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-red-600 to-orange-500 flex items-center justify-center shadow-lg">
+                            <i class="fas fa-theater-masks text-white text-xl"></i>
+                            <div class="absolute -inset-1 rounded-2xl bg-gradient-to-br from-red-600 to-orange-500 opacity-20 blur-sm"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <h1 class="nav-logo text-2xl font-bold tracking-tight">Museum Wayang</h1>
+                        <p class="text-xs text-gray-500 mt-0.5">Warisan Budaya Nusantara</p>
+                    </div>
                 </div>
-                <span class="text-xl font-bold text-gray-800 tracking-tight">Museum Wayang</span>
+
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="<?= base_url('/') ?>" class="relative group">
+                        <span class="text-gray-700 group-hover:text-red-600 font-semibold transition-colors">Beranda</span>
+                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-red-600 group-hover:w-full transition-all duration-300"></span>
+                    </a>
+                    <a href="#eksplorasi" class="relative group">
+                        <span class="text-gray-700 group-hover:text-red-600 font-semibold transition-colors">Kategori</span>
+                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-red-600 group-hover:w-full transition-all duration-300"></span>
+                    </a>
+                    <a href="#koleksi" class="relative group">
+                        <span class="text-gray-700 group-hover:text-red-600 font-semibold transition-colors">Koleksi</span>
+                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-red-600 group-hover:w-full transition-all duration-300"></span>
+                    </a>
+                    <a href="<?= base_url('login') ?>" class="btn-primary px-6 py-3 text-sm shadow-lg">
+                        <i class="fas fa-sign-in-alt mr-2"></i>Admin Login
+                    </a>
+                </div>
+
+                <!-- Mobile menu button -->
+                <button class="md:hidden p-2 rounded-lg bg-gray-100" onclick="toggleMobileMenu()">
+                    <i class="fas fa-bars text-gray-700"></i>
+                </button>
             </div>
-            <div class="hidden md:flex items-center gap-8">
-                <a href="<?= base_url('/') ?>" class="text-[#dd4814] font-semibold border-b-2 border-[#dd4814] pb-1">Beranda</a>
-                <a href="#eksplorasi" class="text-gray-600 hover:text-[#dd4814] transition">Kategori</a>
-                <a href="#koleksi" class="text-gray-600 hover:text-[#dd4814] transition">Koleksi</a>
-                <a href="<?= base_url('login') ?>" class="bg-[#dd4814] text-white px-6 py-2 rounded-full font-semibold hover:bg-orange-700 transition shadow-lg shadow-orange-200">Admin Login</a>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="md:hidden hidden px-4 pb-4 bg-white border-t">
+            <div class="flex flex-col space-y-4 pt-4">
+                <a href="<?= base_url('/') ?>" class="text-gray-700 hover:text-red-600 font-semibold py-2 border-b">Beranda</a>
+                <a href="#eksplorasi" class="text-gray-700 hover:text-red-600 font-semibold py-2 border-b">Kategori</a>
+                <a href="#koleksi" class="text-gray-700 hover:text-red-600 font-semibold py-2 border-b">Koleksi</a>
+                <a href="<?= base_url('login') ?>" class="btn-primary py-3 text-center mt-4">Admin Login</a>
             </div>
         </div>
     </nav>
 
-    <div class="relative h-[550px] flex items-center justify-center text-center text-white overflow-hidden shadow-2xl">
-        <img src="https://images.unsplash.com/photo-1583244532610-2ca22477182b?q=80&w=2070" class="absolute inset-0 w-full h-full object-cover" alt="Hero Wayang">
-        <div class="absolute inset-0 bg-gradient-to-b from-black/70 via-black/40 to-[#dd4814]/40"></div>
-        <div class="relative z-10 px-6">
-            <h1 class="font-serif text-5xl md:text-7xl text-[#c5a059] mb-6 drop-shadow-lg">Mahakarya Warisan Budaya</h1>
-            <p class="text-lg md:text-2xl max-w-3xl mx-auto font-light mb-10 leading-relaxed">Jelajahi keajaiban karakter wayang dan rasakan pengalaman filosofis di jantung Jakarta.</p>
-            <a href="#eksplorasi" class="inline-block bg-[#dd4814] hover:bg-orange-700 text-white px-10 py-4 rounded-full font-bold text-lg transition transform hover:scale-105 shadow-xl">Mulai Eksplorasi</a>
+    <!-- Hero Section -->
+    <div class="hero-section relative">
+        <!-- Animated Background Elements -->
+        <div class="absolute inset-0 overflow-hidden">
+            <div class="absolute top-1/4 left-1/4 w-64 h-64 bg-red-500/5 rounded-full blur-3xl"></div>
+            <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-orange-500/5 rounded-full blur-3xl"></div>
+            <!-- Wayang Silhouettes -->
+            <div class="absolute top-10 right-10 opacity-10">
+                <i class="fas fa-user text-9xl"></i>
+            </div>
+            <div class="absolute bottom-10 left-10 opacity-10">
+                <i class="fas fa-mask text-9xl"></i>
+            </div>
+        </div>
+
+        <!-- Background Image -->
+        <img src="https://images.unsplash.com/photo-1583244532610-2ca22477182b?q=80&w=2070"
+            class="absolute inset-0 w-full h-full object-cover"
+            alt="Wayang Performance"
+            loading="lazy">
+
+        <div class="absolute inset-0 hero-overlay"></div>
+
+        <div class="relative z-10 container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-4xl mx-auto text-center">
+                <div class="mb-8">
+                    <span class="inline-block px-4 py-2 bg-red-600/20 backdrop-blur-sm rounded-full text-red-200 text-sm font-semibold mb-6 border border-red-500/30">
+                        <i class="fas fa-star mr-2"></i>Warisan Budaya Dunia UNESCO
+                    </span>
+                </div>
+
+                <h1 class="hero-title font-serif text-5xl md:text-7xl lg:text-8xl text-white font-black mb-6 animate__animated animate__fadeInUp">
+                    Mahakarya Wayang Nusantara
+                </h1>
+
+                <p class="text-xl md:text-2xl text-gray-200 mb-12 max-w-3xl mx-auto leading-relaxed animate__animated animate__fadeInUp animate__delay-1s">
+                    Menyelami filosofi kehidupan melalui seni pewayangan tradisional Indonesia yang telah diakui dunia
+                </p>
+
+                <div class="flex flex-col sm:flex-row gap-6 justify-center animate__animated animate__fadeInUp animate__delay-2s">
+                    <a href="#eksplorasi" class="btn-primary group">
+                        <i class="fas fa-compass mr-3 group-hover:rotate-180 transition-transform"></i>
+                        Mulai Eksplorasi
+                    </a>
+                    <a href="#koleksi" class="px-8 py-4 bg-white/10 backdrop-blur-sm border border-white/30 rounded-full text-white font-semibold hover:bg-white/20 transition-all group">
+                        <i class="fas fa-images mr-3 group-hover:scale-110 transition-transform"></i>
+                        Lihat Koleksi
+                    </a>
+                </div>
+
+                <!-- Stats Bar -->
+                <div class="mt-10 mb-10 grid grid-cols-2 md:grid-cols-2 gap-6 animate__animated animate__fadeInUp animate__delay-3s">
+                    <div class="text-center p-6 bg-white/5 backdrop-blur-sm rounded-2xl border border-white/10">
+                        <div id="stat-count-category" class="text-3xl font-bold text-white mb-2">0</div>
+                        <div class="text-sm text-gray-300">Kategori Wayang</div>
+                    </div>
+                    <div class="text-center p-6 bg-white/5 backdrop-blur-sm rounded-2xl border border-white/10">
+                        <div id="stat-count-collection" class="text-3xl font-bold text-white mb-2">0</div>
+                        <div class="text-sm text-gray-300">Koleksi</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <a href="#eksplorasi" class="text-white text-2xl">
+                <i class="fas fa-chevron-down"></i>
+            </a>
         </div>
     </div>
 
-    <div class="container mx-auto px-4 lg:px-6 py-12">
+    <!-- Main Content -->
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24">
+        <!-- Section Divider -->
+        <div class="section-divider"></div>
+
         <div class="flex flex-col lg:flex-row gap-12">
-
+            <!-- Main Content - Categories -->
             <div class="flex-1">
-                <h2 class="font-serif text-3xl text-gray-800 mb-8 border-l-4 border-[#dd4814] pl-5" id="eksplorasi">Jenis & Kategori Wayang</h2>
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="category-list-container">
-                    <div class="animate-pulse bg-white h-32 rounded-2xl shadow-sm"></div>
-                    <div class="animate-pulse bg-white h-32 rounded-2xl shadow-sm"></div>
+                <div class="text-center mb-12">
+                    <h2 class="font-serif text-4xl md:text-5xl text-gray-900 mb-4" id="eksplorasi">
+                        Kategori <span class="text-red-600"> Wayang</span>
+                    </h2>
+                    <p class="text-gray-600 text-lg max-w-2xl mx-auto">
+                        Temukan kekayaan budaya melalui berbagai kategori wayang tradisional Indonesia
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8" id="category-list-container">
+                    <!-- Loading States -->
+                    <div class="category-card p-6 loading-shimmer h-32 rounded-2xl"></div>
+                    <div class="category-card p-6 loading-shimmer h-32 rounded-2xl"></div>
                 </div>
             </div>
 
-            <div class="lg:w-1/3 space-y-10">
-                <div class="bg-white p-8 rounded-3xl shadow-sm border border-gray-100 border-t-4 border-[#dd4814]">
-                    <h3 class="font-serif text-2xl text-gray-800 mb-6 flex items-center">
-                        <span class="mr-4 text-[#dd4814]"><i class="fas fa-clock"></i></span> Jam Operasional
-                    </h3>
-                    <div id="sidebar-ops-container" class="space-y-4">
+            <!-- Sidebar -->
+            <div class="lg:w-1/3 space-y-8">
+                <!-- Operating Hours -->
+                <div class="info-card p-8 shadow-xl">
+                    <div class="flex items-center mb-8">
+                        <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-red-100 to-red-50 flex items-center justify-center mr-4">
+                            <i class="fas fa-clock text-2xl text-red-600"></i>
+                        </div>
+                        <h3 class="font-serif text-2xl text-gray-900">Jam Operasional</h3>
+                    </div>
+                    <div id="sidebar-ops-container" class="space-y-6">
+                        <!-- Data will be loaded here -->
+                    </div>
+                    <div class="mt-8 pt-6 border-t border-gray-100">
+                        <p class="text-sm text-gray-500 flex items-center">
+                            <i class="fas fa-info-circle mr-2 text-red-500"></i>
+                            *Tutup pada hari libur nasional
+                        </p>
                     </div>
                 </div>
 
-                <div class="bg-[#dd4814] p-8 rounded-3xl shadow-xl text-white relative overflow-hidden">
-                    <div class="absolute -right-10 -top-10 w-32 h-32 bg-white/10 rounded-full"></div>
-                    <h3 class="font-serif text-2xl mb-6 flex items-center">
-                        <span class="mr-4"><i class="fas fa-ticket-alt"></i></span> Harga Tiket Masuk
-                    </h3>
-                    <div id="sidebar-ticket-container" class="space-y-4">
+                <!-- Ticket Prices -->
+                <div class="ticket-card p-8 shadow-2xl relative z-10">
+                    <div class="relative z-20">
+                        <div class="flex items-center mb-8">
+                            <div class="w-12 h-12 rounded-xl bg-white/20 backdrop-blur-sm flex items-center justify-center mr-4 border border-white/30">
+                                <i class="fas fa-ticket-alt text-2xl text-white"></i>
+                            </div>
+                            <h3 class="font-serif text-2xl text-white">Harga Tiket</h3>
+                        </div>
+                        <div id="sidebar-ticket-container" class="space-y-4">
+                            <!-- Data will be loaded here -->
+                        </div>
+                        <div class="mt-8 pt-6 border-t border-white/20">
+                            <a href="#" class="inline-flex items-center text-white/80 hover:text-white text-sm transition-colors">
+                                <i class="fas fa-shopping-cart mr-2"></i>
+                                Pesan Tiket Online
+                                <i class="fas fa-arrow-right ml-2"></i>
+                            </a>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
 
-        <div class="mt-24" id="koleksi">
-            <header class="text-center mb-16">
-                <h2 class="font-serif text-4xl text-gray-800 mb-4">Eksplorasi Koleksi Wayang</h2>
-                <div class="w-24 h-1 bg-[#dd4814] mx-auto mb-4"></div>
-                <p class="text-gray-500 text-lg">Daftar lengkap koleksi museum yang dikelola secara digital</p>
-            </header>
+        <!-- Section Divider -->
+        <div class="section-divider"></div>
 
-            <div id="collection-grid-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10">
+        <!-- Collections Section -->
+        <div class="mt-24" id="koleksi">
+            <div class="text-center mb-16">
+                <h2 class="font-serif text-4xl md:text-5xl text-gray-900 mb-4">
+                    Galeri <span class="text-red-600">Koleksi Wayang</span>
+                </h2>
+                <div class="w-24 h-1 bg-gradient-to-r from-red-600 to-orange-500 mx-auto mb-6 rounded-full"></div>
+                <p class="text-gray-600 text-lg max-w-3xl mx-auto">
+                    Jelajahi koleksi museum yang telah didigitalisasi untuk pelestarian budaya
+                </p>
+
             </div>
+
+            <div id="collection-grid-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Collections will be loaded here -->
+            </div>
+
+            <!-- Load More Button -->
+            <!-- <div class="text-center mt-12">
+                <button class="px-8 py-3 border-2 border-red-600 text-red-600 rounded-full font-semibold hover:bg-red-50 transition-colors">
+                    <i class="fas fa-sync-alt mr-2"></i>
+                    Muat Lebih Banyak
+                </button>
+            </div> -->
         </div>
     </div>
 
-    <footer class="modern-footer">
-        <div class="footer-container">
-            <div class="footer-main">
-                <div class="footer-brand">
-                    <div class="logo-container">
-                        <i class="fas fa-theater-masks"></i>
-                        <span class="logo-text">Museum Wayang</span>
+    <!-- Footer Wave -->
+    <div class="footer-wave">
+        <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
+            <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z" class="shape-fill"></path>
+        </svg>
+    </div>
+
+    <!-- Footer -->
+    <footer class="modern-footer pt-20 pb-8 relative">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-12">
+
+                <div>
+                    <div class="flex items-center mb-8">
+                        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-red-600 to-orange-500 flex items-center justify-center shadow-xl mr-6">
+                            <i class="fas fa-theater-masks text-white text-2xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-3xl font-bold text-white mb-1">Museum Wayang</h3>
+                            <p class="text-gray-400">Indonesia Heritage</p>
+                        </div>
                     </div>
-                    <p class="footer-description">
-                        Melestarikan warisan budaya wayang Indonesia melalui teknologi modern.
+                    <p class="text-gray-400 mb-8 max-w-md leading-relaxed">
+                        Museum Wayang adalah institusi budaya yang didedikasikan untuk melestarikan, mempelajari, dan mempromosikan seni pewayangan tradisional Indonesia sebagai warisan budaya dunia.
                     </p>
-                    <div class="social-links">
-                        <a href="#" class="social-link" aria-label="Facebook">
+
+
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-12 h-12 rounded-xl bg-gray-800 hover:bg-red-600 flex items-center justify-center text-white transition-all hover:-translate-y-1">
                             <i class="fab fa-facebook-f"></i>
                         </a>
-                        <a href="#" class="social-link" aria-label="Instagram">
+                        <a href="#" class="w-12 h-12 rounded-xl bg-gray-800 hover:bg-red-600 flex items-center justify-center text-white transition-all hover:-translate-y-1">
                             <i class="fab fa-instagram"></i>
                         </a>
-                        <a href="#" class="social-link" aria-label="Twitter">
-                            <i class="fab fa-twitter"></i>
-                        </a>
-                        <a href="#" class="social-link" aria-label="YouTube">
+                        <a href="#" class="w-12 h-12 rounded-xl bg-gray-800 hover:bg-red-600 flex items-center justify-center text-white transition-all hover:-translate-y-1">
                             <i class="fab fa-youtube"></i>
                         </a>
+                        <a href="#" class="w-12 h-12 rounded-xl bg-gray-800 hover:bg-red-600 flex items-center justify-center text-white transition-all hover:-translate-y-1">
+                            <i class="fab fa-tiktok"></i>
+                        </a>
                     </div>
                 </div>
 
-                <div class="footer-links">
-                    <div class="link-group">
-                        <h4 class="link-title">Navigasi</h4>
-                        <a href="<?= base_url('/') ?>" class="footer-link">Beranda</a>
-                        <a href="<?= base_url('koleksi') ?>" class="footer-link">Koleksi</a>
-                        <a href="<?= base_url('kunjungan') ?>" class="footer-link">Kunjungan</a>
-                        <a href="<?= base_url('tentang') ?>" class="footer-link">Tentang Kami</a>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-8">
+
+                    <div>
+                        <h4 class="text-white font-bold text-lg mb-6 pb-2 border-b border-gray-700">Navigasi</h4>
+                        <ul class="space-y-3">
+                            <li><a href="<?= base_url('/') ?>" class="text-gray-400 hover:text-white transition-colors flex items-center group">
+                                    <i class="fas fa-home mr-3 text-red-500 group-hover:translate-x-1 transition-transform"></i>
+                                    Beranda
+                                </a></li>
+                            <li><a href="<?= base_url('koleksi') ?>" class="text-gray-400 hover:text-white transition-colors flex items-center group">
+                                    <i class="fas fa-images mr-3 text-red-500 group-hover:translate-x-1 transition-transform"></i>
+                                    Koleksi
+                                </a></li>
+                            <li><a href="<?= base_url('kunjungan') ?>" class="text-gray-400 hover:text-white transition-colors flex items-center group">
+                                    <i class="fas fa-calendar-alt mr-3 text-red-500 group-hover:translate-x-1 transition-transform"></i>
+                                    Kunjungan
+                                </a></li>
+                            <li><a href="<?= base_url('tentang') ?>" class="text-gray-400 hover:text-white transition-colors flex items-center group">
+                                    <i class="fas fa-info-circle mr-3 text-red-500 group-hover:translate-x-1 transition-transform"></i>
+                                    Tentang Kami
+                                </a></li>
+                        </ul>
                     </div>
 
-                    <div class="link-group">
-                        <h4 class="link-title">Kategori Wayang</h4>
-                        <a href="#" class="footer-link">Wayang Kulit</a>
-                        <a href="#" class="footer-link">Wayang Golek</a>
-                        <a href="#" class="footer-link">Wayang Orang</a>
-                        <a href="#" class="footer-link">Wayang Beber</a>
+
+                    <div>
+                        <h4 class="text-white font-bold text-lg mb-6 pb-2 border-b border-gray-700">Kategori</h4>
+                        <ul class="space-y-3">
+                            <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Wayang Kulit</a></li>
+                            <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Wayang Golek</a></li>
+                            <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Wayang Orang</a></li>
+                            <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Wayang Beber</a></li>
+                            <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Wayang Klitik</a></li>
+                        </ul>
                     </div>
 
-                    <div class="link-group">
-                        <h4 class="link-title">Layanan</h4>
-                        <a href="#" class="footer-link">Pemesanan Tiket</a>
-                        <a href="#" class="footer-link">Tur Virtual</a>
-                        <a href="#" class="footer-link">Edukasi</a>
-                        <a href="#" class="footer-link">Kontak</a>
+
+                    <div>
+                        <h4 class="text-white font-bold text-lg mb-6 pb-2 border-b border-gray-700">Layanan</h4>
+                        <ul class="space-y-3">
+                            <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Pemesanan Tiket</a></li>
+                            <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Tur Virtual 360°</a></li>
+                            <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Program Edukasi</a></li>
+                            <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Penelitian & Studi</a></li>
+                            <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Konservasi Wayang</a></li>
+                        </ul>
                     </div>
                 </div>
             </div>
 
-            <div class="footer-bottom">
-                <div class="copyright">
-                    &copy; <?= date('Y') ?> Museum Wayang. Semua hak dilindungi.
-                </div>
-                <div class="footer-extra">
-                    <a href="#" class="extra-link">Kebijakan Privasi</a>
-                    <span class="separator">•</span>
-                    <a href="#" class="extra-link">Syarat & Ketentuan</a>
-                    <span class="separator">•</span>
-                    <a href="#" class="extra-link">Peta Situs</a>
+
+            <div class="pt-8 border-t border-gray-800">
+                <div class="flex flex-col md:flex-row justify-between items-center">
+                    <div class="text-gray-500 text-sm mb-4 md:mb-0">
+                        &copy; <?= date('Y') ?> Museum Wayang. Semua hak dilindungi undang-undang.
+                    </div>
+                    <div class="flex items-center space-x-6">
+                        <a href="#" class="text-gray-500 hover:text-white text-sm transition-colors">Kebijakan Privasi</a>
+                        <span class="text-gray-700">•</span>
+                        <a href="#" class="text-gray-500 hover:text-white text-sm transition-colors">Syarat & Ketentuan</a>
+                        <span class="text-gray-700">•</span>
+                        <a href="#" class="text-gray-500 hover:text-white text-sm transition-colors">Peta Situs</a>
+                    </div>
                 </div>
             </div>
-
-            <!-- Back to Top Button -->
-            <button class="back-to-top" id="backToTop" aria-label="Kembali ke atas">
-                <i class="fas fa-chevron-up"></i>
-            </button>
         </div>
     </footer>
+
+
+    <button class="back-to-top" id="backToTop" aria-label="Kembali ke atas">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+
+    <script>
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+        }
+    </script>
 
 
     <script>
         document.addEventListener('DOMContentLoaded', function() {
             const backToTopBtn = document.getElementById('backToTop');
 
-            // Show/hide back to top button
+
             window.addEventListener('scroll', function() {
                 if (window.pageYOffset > 300) {
                     backToTopBtn.classList.add('visible');
@@ -470,70 +813,91 @@
                 }
             });
 
-            // Back to top functionality
+
             backToTopBtn.addEventListener('click', function() {
                 window.scrollTo({
                     top: 0,
                     behavior: 'smooth'
                 });
             });
-
-            // Current year for copyright
-            const yearSpan = document.getElementById('currentYear');
-            if (yearSpan) {
-                yearSpan.textContent = new Date().getFullYear();
-            }
         });
+
         async function renderLandingPage() {
             const baseUrl = '<?= base_url() ?>';
-
-            // 1. Render Jam Operasional
             try {
                 const resOps = await fetch(`${baseUrl}/api/operational-hours`);
                 const opsData = await resOps.json();
                 if (opsData.status) {
                     document.getElementById('sidebar-ops-container').innerHTML = opsData.data.map(i => `
-                        <div class="flex justify-between items-center border-b border-gray-50 pb-3">
-                            <span class="text-sm font-semibold text-gray-700">${i.start_day} - ${i.end_day}</span>
-                            <span class="text-[#dd4814] font-bold text-sm bg-orange-50 px-3 py-1 rounded-lg">${i.time_open.substring(0,5)} - ${i.time_close.substring(0,5)} WIB</span>
+                        <div class="flex justify-between items-center p-4 bg-gray-50 rounded-xl hover:bg-white transition-colors border border-gray-100">
+                            <div>
+                                <span class="font-semibold text-gray-800 block">${i.start_day} - ${i.end_day}</span>
+                                <span class="text-xs text-gray-500">Buka untuk umum</span>
+                            </div>
+                            <div class="text-right">
+                                <span class="block text-lg font-bold text-red-600">${i.time_open.substring(0,5)}</span>
+                                <span class="text-xs text-gray-500">sampai</span>
+                                <span class="block text-lg font-bold text-red-600">${i.time_close.substring(0,5)}</span>
+                            </div>
                         </div>
                     `).join('');
                 }
             } catch (e) {
                 console.error("Error Jam Ops:", e);
+                document.getElementById('sidebar-ops-container').innerHTML = `
+                    <div class="text-center p-4 bg-gray-50 rounded-xl">
+                        <i class="fas fa-exclamation-circle text-red-500 text-2xl mb-2"></i>
+                        <p class="text-gray-600">Data tidak tersedia</p>
+                    </div>
+                `;
             }
 
-            // 2. Render Kategori
+
             try {
                 const resCat = await fetch(`${baseUrl}/api/categories`);
                 const catData = await resCat.json();
                 if (catData.status) {
+
+                    const statCat = document.getElementById('stat-count-category');
+                    if (statCat) statCat.innerText = catData.data.length + "+";
                     document.getElementById('category-list-container').innerHTML = catData.data.map(cat => `
-                        <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 flex items-center group hover:border-[#dd4814] transition-all hover:-translate-y-1">
-                            <div class="bg-orange-50 text-[#dd4814] w-12 h-12 flex items-center justify-center rounded-xl mr-4 group-hover:bg-[#dd4814] group-hover:text-white transition text-xl">📁</div>
-                            <div>
-                                <h4 class="font-bold text-gray-900 group-hover:text-[#dd4814]">${cat.name}</h4>
-                                <p class="text-xs text-gray-400">Jelajahi jenis wayang ${cat.name}</p>
-                            </div>
+                <div class="category-card card-hover p-6 group">
+                    <div class="flex items-center">
+                        <div class="category-icon w-14 h-14 flex items-center justify-center mr-4">
+                            <i class="fas fa-mask text-xl"></i>
                         </div>
-                    `).join('');
+                        <div class="flex-1">
+                            <h4 class="font-bold text-xl text-gray-900 group-hover:text-red-600 transition-colors">${cat.name}</h4>
+                            <p class="text-sm text-gray-600 mt-1">Eksplorasi koleksi ${cat.name}</p>
+                        </div>
+                        <div class="opacity-0 group-hover:opacity-100 transition-opacity">
+                            <i class="fas fa-arrow-right text-red-600 text-xl"></i>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
                 }
             } catch (e) {
                 console.error("Error Kategori:", e);
             }
 
-            // 3. Render Harga Tiket
+
             try {
                 const resTix = await fetch(`${baseUrl}/api/ticket-prices`);
                 const tixData = await resTix.json();
                 if (tixData.status) {
                     document.getElementById('sidebar-ticket-container').innerHTML = tixData.data.map(t => `
-                        <div class="bg-white/10 p-4 rounded-2xl flex justify-between items-center backdrop-blur-md border border-white/20 shadow-lg">
-                            <div>
-                                <span class="block text-xs uppercase font-black tracking-widest opacity-80">${t.visitor_category_name}</span>
-                                <span class="text-[10px] italic opacity-60">${t.start_day} - ${t.end_day}</span>
+                        <div class="bg-white/10 backdrop-blur-sm p-4 rounded-xl border border-white/20 hover:bg-white/20 transition-colors">
+                            <div class="flex justify-between items-center mb-2">
+                                <span class="text-white font-semibold">${t.visitor_category_name}</span>
+                                <span class="text-xs text-white/70">${t.start_day} - ${t.end_day}</span>
                             </div>
-                            <span class="font-black text-lg">Rp ${parseInt(t.price).toLocaleString('id-ID')}</span>
+                            <div class="flex items-center justify-between">
+                                <span class="text-white/80 text-sm">Tiket Masuk</span>
+                                <span class="text-2xl font-bold text-white">
+                                    Rp${parseInt(t.price).toLocaleString('id-ID')}
+                                </span>
+                            </div>
                         </div>
                     `).join('');
                 }
@@ -541,36 +905,32 @@
                 console.error("Error Tiket:", e);
             }
 
-            // 4. Render Koleksi Lengkap
+
             try {
                 const resCol = await fetch(`${baseUrl}/api/collections`);
                 const colData = await resCol.json();
                 if (colData.status) {
+                    const statCol = document.getElementById('stat-count-collection');
+                    if (statCol) statCol.innerText = colData.data.length;
                     document.getElementById('collection-grid-container').innerHTML = colData.data.map(v => `
-                        <div class="bg-white rounded-3xl shadow-sm border border-gray-100 overflow-hidden flex flex-col group hover:shadow-2xl transition duration-500">
-                            <div class="relative h-56 overflow-hidden">
-                                <img src="${baseUrl}/uploads/collections/${v.image}" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
-                                ${v.video_url ? `
-                                    <a href="${v.video_url}" target="_blank" class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition duration-300">
-                                        <span class="bg-white/90 p-5 rounded-full text-[#dd4814] shadow-xl transform scale-75 group-hover:scale-100 transition duration-500">▶️</span>
-                                    </a>
-                                ` : ''}
-                                <div class="absolute top-4 left-4">
-                                    <span class="bg-white/90 backdrop-blur px-3 py-1 rounded-full text-[10px] font-bold text-[#dd4814] uppercase shadow-sm">${v.category_name}</span>
-                                </div>
-                            </div>
-                            <div class="p-7 flex-1 flex flex-col">
-                                <h4 class="font-serif text-xl text-gray-900 mb-3 group-hover:text-[#dd4814] transition">${v.name}</h4>
-                                <p class="text-sm text-gray-500 line-clamp-3 mb-6 leading-relaxed">${v.desc}</p>
-                                <div class="pt-5 border-t border-gray-50 mt-auto">
-                                    <a href="${v.video_url || '#'}" target="_blank" class="text-[#dd4814] text-xs font-black tracking-widest flex items-center hover:translate-x-2 transition duration-300 uppercase">
-                                        ${v.video_url ? 'Tonton Edukasi' : 'Pelajari Detail'} 
-                                        <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
-                                    </a>
-                                </div>
+                <div class="collection-card card-hover group">
+                    <div class="relative overflow-hidden">
+                        <img src="${baseUrl}/uploads/collections/${v.image}" class="collection-image w-full">
+                        <div class="collection-overlay absolute inset-0 flex items-end p-6">
+                            <div>
+                                <span class="inline-block px-3 py-1 bg-red-600 text-white text-xs font-bold rounded-full mb-2">
+                                    ${v.category_name}
+                                </span>
+                                <h4 class="text-white text-xl font-bold">${v.name}</h4>
                             </div>
                         </div>
-                    `).join('');
+                    </div>
+                    <div class="p-6">
+                        <h4 class="font-bold text-xl text-gray-900 mb-3">${v.name}</h4>
+                        <p class="text-gray-600 line-clamp-3 mb-6">${v.desc}</p>
+                    </div>
+                </div>
+            `).join('');
                 }
             } catch (e) {
                 console.error("Error Koleksi:", e);
@@ -578,6 +938,16 @@
         }
 
         document.addEventListener('DOMContentLoaded', renderLandingPage);
+
+
+        const backToTopBtn = document.getElementById('backToTop');
+        if (backToTopBtn) {
+            backToTopBtn.classList.add('visible');
+            backToTopBtn.style.opacity = '0';
+            backToTopBtn.style.visibility = 'hidden';
+            backToTopBtn.style.transform = 'translateY(20px)';
+            backToTopBtn.style.transition = 'all 0.4s ease';
+        }
     </script>
 
 </body>

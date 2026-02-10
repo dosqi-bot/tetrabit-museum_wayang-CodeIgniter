@@ -20,26 +20,26 @@ $routes->group('admin', function ($routes) {
     // Manajemen Kategori
     $routes->get('categories', 'Home::admin_categories');
     $routes->get('categories/create', 'Home::admin_categories_create');
-    $routes->get('categories/edit/(:num)', 'Home::admin_categories_edit/$1');
+    $routes->get('categories/(:num)', 'Home::admin_categories_edit/$1');
 
     // Manajemen Koleksi
     $routes->get('collections', 'Home::admin_collections');
     $routes->get('collections/create', 'Home::admin_collections_create');
-    $routes->get('collections/edit/(:num)', 'Home::admin_collections_edit/$1');
+    $routes->get('collections/(:num)', 'Home::admin_collections_edit/$1');
 
     // Manajemen Harga Tiket
     $routes->get('ticket-prices', 'Home::admin_ticket_prices');
     $routes->get('ticket-prices/create', 'Home::admin_ticket_prices_create');
-    $routes->get('ticket-prices/edit/(:num)', 'Home::admin_ticket_prices_edit/$1');
+    $routes->get('ticket-prices/(:num)', 'Home::admin_ticket_prices_edit/$1');
 
     // Manajemen Kategori Pengunjung
     $routes->get('visitor-categories', 'Home::admin_visitor_categories');
     $routes->get('visitor-categories/create', 'Home::admin_visitor_categories_create');
-    $routes->get('visitor-categories/edit/(:num)', 'Home::admin_visitor_categories_edit/$1');
+    $routes->get('visitor-categories/(:num)', 'Home::admin_visitor_categories_edit/$1');
 
     // Manajemen Jam Operasional
     $routes->get('operational-hours', 'Home::admin_operational_hours');
-    $routes->get('operational-hours/edit/(:num)', 'Home::admin_operational_hours_edit/$1');
+    $routes->get('operational-hours/(:num)', 'Home::admin_operational_hours_edit/$1');
 });
 
 

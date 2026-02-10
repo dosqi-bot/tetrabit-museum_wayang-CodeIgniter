@@ -32,13 +32,14 @@
 </div>
 
 <script>
+    const token = localStorage.getItem('access_token');
     const categoryId = '<?= $id ?>';
     const statusMsg = document.getElementById('status-message');
     const editForm = document.getElementById('editCategoryForm');
 
-    // 1. Ambil Data Lama (Detail Category)
+
     async function getCategoryDetail() {
-        // Cek apakah token tersedia (diambil dari header)
+
         if (!token) {
             statusMsg.innerHTML = '<span style="color:red;">Sesi habis, silakan login ulang.</span>';
             return;
@@ -48,7 +49,7 @@
             const response = await fetch(`<?= base_url('api/categories') ?>/${categoryId}`, {
                 method: 'GET',
                 headers: {
-                    'Authorization': `Bearer ${token}`, // Menggunakan token global
+                    'Authorization': `Bearer ${token}`,
                     'Accept': 'application/json'
                 }
             });
@@ -82,7 +83,7 @@
                     'Authorization': `Bearer ${token}`,
                     'Content-Type': 'application/x-www-form-urlencoded'
                 },
-                // Mengirim body dalam format x-www-form-urlencoded sesuai requestRawInput di controller
+
                 body: new URLSearchParams({
                     'name': name
                 })
@@ -104,7 +105,7 @@
         }
     });
 
-    // Jalankan saat halaman dibuka
+
     getCategoryDetail();
 </script>
 <?= $this->endSection() ?>

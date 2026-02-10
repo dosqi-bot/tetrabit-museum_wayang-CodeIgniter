@@ -36,7 +36,7 @@
                 <td style="padding: 12px;">${item.start_day} - ${item.end_day}</td>
                 <td style="padding: 12px;"><strong>Rp ${parseInt(item.price).toLocaleString('id-ID')}</strong></td>
                 <td style="padding: 12px;">
-                    <a href="<?= base_url('admin/ticket-prices/edit') ?>/${item.id}" style="color: #007bff; margin-right: 10px;">Edit</a>
+                    <a href="<?= base_url('admin/ticket-prices') ?>/${item.id}" style="color: #007bff; margin-right: 10px;">Edit</a>
                     <a href="#" onclick="deleteTicket(${item.id})" style="color: #dc3545;">Hapus</a>
                 </td>
             </tr>

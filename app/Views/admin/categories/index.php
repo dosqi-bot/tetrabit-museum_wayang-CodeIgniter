@@ -35,7 +35,7 @@
                 <td style="padding: 12px;">${cat.id}</td>
                 <td style="padding: 12px;">${cat.name}</td>
                 <td style="padding: 12px;">
-                    <a href="<?= base_url('admin/categories/edit') ?>/${cat.id}" style="color: #007bff; margin-right: 10px;">Edit</a>
+                    <a href="<?= base_url('admin/categories') ?>/${cat.id}" style="color: #007bff; margin-right: 10px;">Edit</a>
                     <a href="#" onclick="deleteCategory(${cat.id})" style="color: #dc3545;">Hapus</a>
                 </td>
             </tr>

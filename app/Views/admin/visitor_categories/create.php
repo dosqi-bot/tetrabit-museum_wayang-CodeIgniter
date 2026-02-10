@@ -33,7 +33,7 @@
             const response = await fetch('<?= base_url('api/visitor-categories') ?>', {
                 method: 'POST',
                 headers: {
-                    'Authorization': `Bearer ${token}`, // Menggunakan token global dari header
+                    'Authorization': `Bearer ${token}`,
                     'Content-Type': 'application/x-www-form-urlencoded'
                 },
                 body: new URLSearchParams({

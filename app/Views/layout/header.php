@@ -12,20 +12,6 @@ $uri = service('uri');
         </div>
 
         <nav class="main-navigation" id="mainNavigation">
-            <div class="nav-links">
-                <a href="<?= base_url('/') ?>" class="nav-link <?= ($uri->getSegment(1) == '') ? 'active' : '' ?>">
-                    <i class="fas fa-home"></i>
-                    <span>Home</span>
-                </a>
-                <a href="<?= base_url('koleksi') ?>" class="nav-link <?= ($uri->getSegment(1) == 'koleksi') ? 'active' : '' ?>">
-                    <i class="fas fa-mask"></i>
-                    <span>Koleksi</span>
-                </a>
-                <a href="<?= base_url('kunjungan') ?>" class="nav-link <?= ($uri->getSegment(1) == 'kunjungan') ? 'active' : '' ?>">
-                    <i class="fas fa-ticket-alt"></i>
-                    <span>Kunjungan</span>
-                </a>
-            </div>
 
             <div class="auth-section" id="authMenu">
                 <a href="<?= base_url('login') ?>" class="auth-btn login-btn">
@@ -318,14 +304,6 @@ $uri = service('uri');
 
         if (token) {
             authMenu.innerHTML = `
-                <a href="<?= base_url('profile') ?>" class="auth-btn profile-btn">
-                    <i class="fas fa-user-circle"></i>
-                    <span>Profile</span>
-                </a>
-                <a href="<?= base_url('admin') ?>" class="auth-btn dashboard-btn">
-                    <i class="fas fa-tachometer-alt"></i>
-                    <span>Dashboard</span>
-                </a>
                 <a href="#" onclick="logout()" class="auth-btn logout-btn">
                     <i class="fas fa-sign-out-alt"></i>
                     <span>Logout</span>

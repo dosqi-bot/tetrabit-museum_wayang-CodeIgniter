@@ -34,7 +34,7 @@
                     <td style="padding: 12px;">${item.time_open}</td>
                     <td style="padding: 12px;">${item.time_close}</td>
                     <td style="padding: 12px;">
-                        <a href="<?= base_url('admin/operational-hours/edit') ?>/${item.id}" style="color: #007bff; text-decoration: none; font-weight: bold;">Edit Jam</a>
+                        <a href="<?= base_url('admin/operational-hours') ?>/${item.id}" style="color: #007bff; text-decoration: none; font-weight: bold;">Edit Jam</a>
                     </td>
                 </tr>
             `).join('');

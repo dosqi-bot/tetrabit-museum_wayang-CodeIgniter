@@ -17,39 +17,12 @@ class CollectionController extends BaseController
         $this->categoryModel   = new CategoryModel();
     }
 
-    
-    // GET /api/collections
     public function index()
     {
         $data = $this->collectionModel->getAllWithCategory();
-
-        return $this->response->setJSON([
-            'status' => true,
-            'data'   => $data
-        ]);
+        return $this->response->setJSON(['status' => true, 'data' => $data]);
     }
 
-
-    // GET /api/collections/{id}
-    public function show($id)
-    {
-        $collection = $this->collectionModel->getByIdWithCategory($id);
-
-        if (!$collection) {
-            return $this->response->setStatusCode(404)->setJSON([
-                'status'  => false,
-                'message' => 'Collection not found'
-            ]);
-        }
-
-        return $this->response->setJSON([
-            'status' => true,
-            'data'   => $collection
-        ]);
-    }
-
-
-    // POST /api/collections
     public function create()
     {
         $rules = [
@@ -68,10 +41,10 @@ class CollectionController extends BaseController
         }
 
         $image = $this->request->getFile('image');
-
         $imageName = $image->getRandomName();
 
-        $image->move(WRITEPATH . 'uploads/collections', $imageName);
+        // PERBAIKAN: Gunakan FCPATH agar masuk ke folder public
+        $image->move(FCPATH . 'uploads/collections', $imageName);
 
         $this->collectionModel->insert([
             'category_id' => $this->request->getPost('category_id'),
@@ -87,16 +60,11 @@ class CollectionController extends BaseController
         ]);
     }
 
-    // PUT /api/collections/{id}
     public function update($id)
     {
         $collection = $this->collectionModel->find($id);
-
         if (!$collection) {
-            return $this->response->setStatusCode(404)->setJSON([
-                'status'  => false,
-                'message' => 'Collection not found'
-            ]);
+            return $this->response->setStatusCode(404)->setJSON(['status' => false, 'message' => 'Collection not found']);
         }
 
         $rules = [
@@ -108,24 +76,20 @@ class CollectionController extends BaseController
         ];
 
         if (!$this->validate($rules)) {
-            return $this->response->setStatusCode(422)->setJSON([
-                'status' => false,
-                'errors' => $this->validator->getErrors()
-            ]);
+            return $this->response->setStatusCode(422)->setJSON(['status' => false, 'errors' => $this->validator->getErrors()]);
         }
 
-        $image     = $this->request->getFile('image');
+        $image = $this->request->getFile('image');
         $imageName = $collection['image'];
 
         if ($image && $image->isValid() && !$image->hasMoved()) {
-
-            $oldPath = WRITEPATH . 'uploads/collections/' . $collection['image'];
+            $oldPath = FCPATH . 'uploads/collections/' . $collection['image'];
             if (file_exists($oldPath)) {
                 unlink($oldPath);
             }
 
             $imageName = $image->getRandomName();
-            $image->move(WRITEPATH . 'uploads/collections', $imageName);
+            $image->move(FCPATH . 'uploads/collections', $imageName);
         }
 
         $this->collectionModel->update($id, [
@@ -136,15 +100,11 @@ class CollectionController extends BaseController
             'video_url'   => $this->request->getPost('video_url'),
         ]);
 
-        return $this->response->setJSON([
-            'status'  => true,
-            'message' => 'Collection updated'
-        ]);
+        return $this->response->setJSON(['status' => true, 'message' => 'Collection updated']);
     }
 
 
-    // DELETE /api/collections/{id}
-    public function delete($id)
+    public function show($id)
     {
         $collection = $this->collectionModel->find($id);
 
@@ -155,19 +115,27 @@ class CollectionController extends BaseController
             ]);
         }
 
-        if (!empty($collection['image'])) {
-            $imagePath = 'uploads/collections/' . $collection['image'];
+        return $this->response->setJSON([
+            'status' => true,
+            'data'   => $collection
+        ]);
+    }
 
+    public function delete($id)
+    {
+        $collection = $this->collectionModel->find($id);
+        if (!$collection) {
+            return $this->response->setStatusCode(404)->setJSON(['status' => false, 'message' => 'Collection not found']);
+        }
+
+        if (!empty($collection['image'])) {
+            $imagePath = FCPATH . 'uploads/collections/' . $collection['image'];
             if (file_exists($imagePath)) {
                 unlink($imagePath);
             }
         }
 
         $this->collectionModel->delete($id);
-
-        return $this->response->setJSON([
-            'status'  => true,
-            'message' => 'Collection deleted'
-        ]);
+        return $this->response->setJSON(['status' => true, 'message' => 'Collection deleted']);
     }
 }

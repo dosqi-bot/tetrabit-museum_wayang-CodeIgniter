@@ -21,7 +21,7 @@
 
 <script>
     async function loadCollections() {
-        // Tambahkan baris ini di dalam fungsi agar mandiri
+
         const token = localStorage.getItem('access_token');
 
         try {
@@ -47,7 +47,7 @@
                             </span>
                         </td>
                         <td style="padding: 12px;">
-                            <a href="<?= base_url('admin/collections/edit') ?>/${item.id}" style="color: #007bff; margin-right: 10px;">Edit</a>
+                            <a href="<?= base_url('admin/collections') ?>/${item.id}" style="color: #007bff; margin-right: 10px;">Edit</a>
                             <a href="#" onclick="deleteCollection(${item.id})" style="color: #dc3545;">Hapus</a>
                         </td>
                     </tr>
@@ -60,7 +60,7 @@
 
     async function deleteCollection(id) {
         if (!confirm('Hapus koleksi ini?')) return;
-        const token = localStorage.getItem('access_token'); // Tambahkan juga di sini
+        const token = localStorage.getItem('access_token');
         const response = await fetch(`<?= base_url('api/collections') ?>/${id}`, {
             method: 'DELETE',
             headers: {

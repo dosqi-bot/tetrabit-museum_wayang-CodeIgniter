@@ -14,8 +14,7 @@ class OperationalHourController extends BaseController
         $this->operationalHourModel = new OperationalHourModel();
     }
 
-    
-    // GET /api/operational-hours
+
     public function index()
     {
         $data = $this->operationalHourModel->findAll();
@@ -37,7 +36,7 @@ class OperationalHourController extends BaseController
     public function show($id)
     {
         $operational_hour = $this->operationalHourModel->find($id);
-        
+
         if (!$operational_hour) {
             return $this->response->setStatusCode(404)->setJSON([
                 'status'  => false,
@@ -60,7 +59,7 @@ class OperationalHourController extends BaseController
             'start_day' => (string) ($data['start_day'] ?? ''),
             'end_day'   => (string) ($data['end_day'] ?? ''),
             'time_open' => (string) ($data['time_open'] ?? ''),
-            'time_close'=> (string) ($data['time_close'] ?? '')
+            'time_close' => (string) ($data['time_close'] ?? '')
         ]);
 
         if (!$updated) {
