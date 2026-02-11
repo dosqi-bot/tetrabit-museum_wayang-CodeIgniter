@@ -912,21 +912,44 @@
                     const statCol = document.getElementById('stat-count-collection');
                     if (statCol) statCol.innerText = colData.data.length;
                     document.getElementById('collection-grid-container').innerHTML = colData.data.map(v => `
-                <div class="collection-card card-hover group">
-                    <div class="relative overflow-hidden">
-                        <img src="${baseUrl}/uploads/collections/${v.image}" class="collection-image w-full">
-                        <div class="collection-overlay absolute inset-0 flex items-end p-6">
-                            <div>
-                                <span class="inline-block px-3 py-1 bg-red-600 text-white text-xs font-bold rounded-full mb-2">
+                <div class="collection-card card-hover group h-full flex flex-col bg-white rounded-3xl overflow-hidden shadow-sm border border-gray-100">
+                    <div class="relative overflow-hidden aspect-[4/3]">
+                        <img src="${baseUrl}/uploads/collections/${v.image}" 
+                            class="collection-image w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                        
+                        <div class="collection-overlay absolute inset-0 flex items-end p-6 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            <div class="translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
+                                <span class="inline-block px-3 py-1 bg-red-600 text-white text-[10px] font-bold rounded-full mb-2 uppercase tracking-wider">
                                     ${v.category_name}
                                 </span>
-                                <h4 class="text-white text-xl font-bold">${v.name}</h4>
+                                <h4 class="text-white text-xl font-bold font-serif">${v.name}</h4>
                             </div>
                         </div>
+                        
+                        ${v.video_url ? `
+                            <button onclick="openVideoModal('${v.video_url}')" 
+                            class="absolute top-4 right-4 w-12 h-12 bg-white/90 backdrop-blur-sm rounded-full flex items-center justify-center text-red-600 shadow-lg transform scale-0 group-hover:scale-100 transition-all duration-300 hover:bg-red-600 hover:text-white">
+                                <i class="fas fa-play ml-1"></i>
+                            </button>
+                        ` : ''}
                     </div>
-                    <div class="p-6">
-                        <h4 class="font-bold text-xl text-gray-900 mb-3">${v.name}</h4>
-                        <p class="text-gray-600 line-clamp-3 mb-6">${v.desc}</p>
+                    
+                    <div class="p-6 flex-1 flex flex-col text-left">
+                        <h4 class="font-bold text-xl text-gray-900 mb-3 group-hover:text-red-600 transition-colors">${v.name}</h4>
+                        <p class="text-gray-500 text-sm line-clamp-3 mb-6 leading-relaxed flex-1">${v.desc}</p>
+                        
+                        <div class="flex items-center justify-between pt-4 border-t border-gray-50">
+                            <span class="text-xs font-semibold text-gray-400 flex items-center italic">
+                                <i class="fas fa-tag mr-2 text-red-500"></i>
+                                ${v.category_name}
+                            </span>
+                            ${v.video_url ? `
+                                <button onclick="openVideoModal('${v.video_url}')" 
+                                class="text-red-600 font-bold text-xs uppercase tracking-widest hover:text-red-700 transition-colors flex items-center">
+                                    Tonton Video <i class="fas fa-arrow-right ml-2 text-[10px]"></i>
+                                </button>
+                            ` : ''}
+                        </div>
                     </div>
                 </div>
             `).join('');
@@ -947,8 +970,71 @@
             backToTopBtn.style.transform = 'translateY(20px)';
             backToTopBtn.style.transition = 'all 0.4s ease';
         }
-    </script>
 
+
+        function getYoutubeId(url) {
+            const regExp = /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|\&v=)([^#\&\?]*).*/;
+            const match = url.match(regExp);
+            return (match && match[2].length === 11) ? match[2] : null;
+        }
+
+
+        function openVideoModal(url) {
+            const videoId = getYoutubeId(url);
+            if (videoId) {
+                const modal = document.getElementById('videoModal');
+                const player = document.getElementById('youtubePlayer');
+                const content = document.getElementById('modalContent');
+
+
+                player.src = `https://www.youtube.com/embed/${videoId}?autoplay=1`;
+
+
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+
+
+                setTimeout(() => {
+                    content.classList.remove('scale-95');
+                    content.classList.add('scale-100');
+                }, 10);
+
+
+                document.body.style.overflow = 'hidden';
+            } else {
+                alert("Link video tidak valid atau bukan YouTube.");
+            }
+        }
+
+        function closeVideoModal() {
+            const modal = document.getElementById('videoModal');
+            const player = document.getElementById('youtubePlayer');
+            const content = document.getElementById('modalContent');
+            content.classList.remove('scale-100');
+            content.classList.add('scale-95');
+
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+                player.src = "";
+                document.body.style.overflow = 'auto';
+            }, 200);
+        }
+
+
+        document.getElementById('videoModal').addEventListener('click', function(e) {
+            if (e.target === this) closeVideoModal();
+        });
+    </script>
+    <div id="videoModal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/90 p-4 backdrop-blur-sm transition-all duration-300">
+        <button onclick="closeVideoModal()" class="absolute top-6 right-6 text-white/70 hover:text-white transition-colors">
+            <i class="fas fa-times text-4xl"></i>
+        </button>
+
+        <div class="w-full max-w-4xl aspect-video bg-black rounded-2xl overflow-hidden shadow-2xl scale-95 transition-transform duration-300" id="modalContent">
+            <iframe id="youtubePlayer" class="w-full h-full" src="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+    </div>
 </body>
 
 </html>
